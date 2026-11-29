@@ -42,16 +42,22 @@ Live on testnet: viale.nerom.site
 
 Alt text: A live errand on Viale, step by step: limits signed, shop found in Concordium's Agent Registry, six checks passed (including a zero-knowledge proof of the owner's business name), signed quote for a small bouquet at €1.80, paid €1.80 over x402 to the shop's registered till. Receipt on the right with the payment and the log seal on chain.
 
-## P4 · Proof, not screenshots (no image; links)
+## P4 · Proof, not screenshots (no image; quote P3; SCHEDULED Mon Nov 30 20:00 Lagos)
 
-Every Viale errand ends with one transaction: the hash of its full log, written to Concordium.
+Every Viale errand ends with one @Concordium transaction: the hash of its full log.
 
-Change one line of the log later and the hash no longer matches. The payment and the seal from a live errand:
+Edit one line of the log later and the hash stops matching.
 
-Payment: https://ccdexplorer.io/testnet/transaction/159c5899b5ff3fa24b090f01c47d388ea3fdb9d86fcacc939311c8a52ac913b5
-Seal: https://ccdexplorer.io/testnet/transaction/90c5ed1c644d4cf6f0a556cb30ab52beac21aa3cda622327b821c80e13c04aba
+The errand from the last post:
 
-## P5 · Open source
+Paid: https://ccdexplorer.io/testnet/transaction/bd9b81c27a7f1717b389ac79cfd521d97866e4dff13ec35f74b900b3c355061c
+Seal: https://ccdexplorer.io/testnet/transaction/4492d548df44f54c57a802f1c24a907da1ceb6ebd9b2a75dc47cf248d6e60419
+
+Live on testnet: viale.nerom.site
+
+(279 of 280 characters, so nothing hides behind "Show more". Same errand as the P3 image: evidence/errand-bouquet-business-proof-2026-11-27.json.)
+
+## P5 · Open source (quote P4 once it is live)
 
 Viale is open source: github.com/neromtoobad/viale
 
