@@ -2,6 +2,8 @@
 
 Account: @NeromStudio. Every claim below is live on viale.nerom.site or in this repo.
 Check the handles in the composer's mention list before posting: @encodeclub, @Concordium.
+Every post tags @Concordium in the body and quotes the previous Viale post (P2 quotes P1, P3 quotes P2, and so on).
+Posted: P1 https://x.com/NeromStudio/status/2126028217509138679 · P2 https://x.com/NeromStudio/status/2126390605655822460 · P3 https://x.com/NeromStudio/status/2127080885417611472
 
 ## P1 · Launch (image: x/p1-street.png)
 
@@ -28,15 +30,17 @@ Anyone can copy a name. Nobody can copy a verified business identity.
 
 Alt text: Two shopfronts both signed "The Bottle Shop". The tidy one is marked "Business ID · Trade"; the run-down one is marked "Personal ID · Walk away".
 
-## P3 · The model never picks the amount (image: x/p3-steps.png)
+## P3 · The model never picks the amount (image: x/p3-steps.png; quote P2)
 
 The AI agent never decides how much to pay.
 
-The shop signs a price quote with its owner's Concordium account key. Code checks that signature against the keys on chain, checks the quote names the shop's registered till, then pays exactly that price.
+On Viale, the shop signs a price quote with its owner's @Concordium account key. Code checks that signature against the keys on chain, checks the quote names the shop's registered till, then pays exactly that price.
 
 If the model asks to pay €3 for a €1.80 bouquet, code refuses.
 
-Alt text: A live errand on Viale, step by step: found the shop, five checks passed, signed quote for a small bouquet at €1.80, paid €1.80 to the shop's registered till, errand log sealed on Concordium. Receipt on the right.
+Live on testnet: viale.nerom.site
+
+Alt text: A live errand on Viale, step by step: limits signed, shop found in Concordium's Agent Registry, six checks passed (including a zero-knowledge proof of the owner's business name), signed quote for a small bouquet at €1.80, paid €1.80 over x402 to the shop's registered till. Receipt on the right with the payment and the log seal on chain.
 
 ## P4 · Proof, not screenshots (no image; links)
 
