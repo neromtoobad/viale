@@ -67,4 +67,4 @@ Code: github.com/neromtoobad/viale
 Video (2:53): youtu.be/TklC_JnCdUc
 Live: viale.nerom.site
 
-(279 of 280 characters, counting each link as 23. "One command" = `npm run check:live`, README line 29; the Dec 2 run passed 18 of 18: evidence/check-live-2026-12-02.json. X shows the YouTube card, the last link in the post, as the preview.)
+(279 of 280 characters, counting each link as 23. "One command" = `npm run check:live`, README line 29; the Dec 2 run passed 18 of 18: evidence/check-live-2026-12-02.json. A quote post shows the quoted P4 instead of a link card, so all three links show as plain text.)
