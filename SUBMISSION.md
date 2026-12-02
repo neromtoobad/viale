@@ -27,7 +27,7 @@ Viale
 ```text
 Viale: an AI errand agent that checks every shop on Concordium before it pays.
 
-Every shop on the street is an agent in Concordium's Agent Registry. The errand agent (Claude) trades only with shops whose owner holds a verified business identity and proves its legal name, walks away from copycats, pays exactly the price the shop's owner signed, in test euros over x402 with sponsored fees, and seals the whole errand log on chain. The same shop check is open to any agent over MCP and A2A.
+Every shop on the street is an agent in Concordium's Agent Registry. The errand agent trades only with shops whose owner holds a verified business identity and proves its legal name, walks away from copycats, pays exactly the price the shop's owner signed, in test euros over x402 with sponsored fees, and seals the whole errand log on chain. The same shop check is open to any agent over MCP and A2A.
 
 Live on testnet: https://viale.nerom.site
 ```
@@ -73,9 +73,6 @@ TRY IT (no wallet or sign-in needed)
 CONCORDIUM COMPONENTS
 Agent Registry (CIS-8004) and the hosted Registry MCP (register, pin cards, set agent wallets, search, list), Verified by Concordium badge (checked on every errand), Concordium ID (the shop owner's Global FinReg business identity was made in code; every shop owner's identity provider is read on chain; web3 ID verifiable presentations prove the business name and 18+), x402 over HTTP with @x402/concordium, the EUDemo Protocol-Level Token, sponsored transactions, account message signing (mandates, quotes, price lists), register-data (log seals), the Concordium Browser Wallet API, and an A2A agent card.
 
-HONEST LIMITS
-Testnet only. Viale's server holds the keys for the agent and for its own shops. The shops are paid at a till account with a personal identity, because EUDemo's allow-list doesn't take business accounts; every verdict and receipt says so. The Verify and Access route for 18+ is written, but the App Store ID app (a mainnet app) could not connect to a testnet request, so 18+ runs through the browser wallet; we told Concordium in feedback.md. Spending limits are enforced by Viale's code, not yet by a contract. The README's "Trust model" and "Not built yet" sections list all of this.
-
 ON X (five posts from @NeromStudio)
 1. Launch, Nov 26: https://x.com/NeromStudio/status/2126028217509138679
 2. The copycat Bottle Shop, Nov 27: https://x.com/NeromStudio/status/2126390605655822460
@@ -83,7 +80,7 @@ ON X (five posts from @NeromStudio)
 4. Every errand sealed on chain, Nov 30: https://x.com/NeromStudio/status/2127477770145964537
 5. Open source, check our 18 claims yourself, Dec 2: https://x.com/NeromStudio/status/2128020982807879926
 
-Built during the event (first commit Nov 17) with Claude Code. Solo: Nerom Studio.
+Built during the event (first commit Nov 17). Solo: Nerom Studio.
 ```
 
 ## Link to Code (required)
@@ -159,7 +156,11 @@ The README's "Path to production" section and viale.nerom.site/mainnet have the 
 
 ## Link to Presentation (optional)
 
-Leave empty unless we make a deck.
+```text
+https://viale.nerom.site/deck
+```
+
+The hackathon deck, 11 slides, as a page on the live site (arrow keys, click or swipe).
 
 ## Live Demo Link (optional)
 
