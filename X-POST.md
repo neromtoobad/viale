@@ -57,8 +57,14 @@ Live on testnet: viale.nerom.site
 
 (279 of 280 characters, so nothing hides behind "Show more". Same errand as the P3 image: evidence/errand-bouquet-business-proof-2026-11-27.json.)
 
-## P5 · Open source (quote P4 once it is live)
+## P5 · Open source + verify it yourself (no image; quote P4)
 
-Viale is open source: github.com/neromtoobad/viale
+Viale is open source, and the video is up.
 
-Claude agent with hard limits in code (budget, per-payment cap, expiry, checked shops only), Concordium Agent Registry, business identity checks, x402 payments in EUDemo, and an anchored errand log. Built for the @encodeclub × @Concordium Trusted Agents hackathon.
+Don't take our word for it. One command, no keys, checks our 18 claims against the live site and @Concordium testnet. All 18 pass today.
+
+Code: github.com/neromtoobad/viale
+Video (2:53): youtu.be/TklC_JnCdUc
+Live: viale.nerom.site
+
+(279 of 280 characters, counting each link as 23. "One command" = `npm run check:live`, README line 29; the Dec 2 run passed 18 of 18: evidence/check-live-2026-12-02.json. X shows the YouTube card, the last link in the post, as the preview.)
