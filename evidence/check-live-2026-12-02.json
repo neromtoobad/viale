@@ -1,0 +1,134 @@
+{
+  "site": "https://viale.nerom.site",
+  "ran_at": "2026-12-02T03:15:20.307Z",
+  "passed": 18,
+  "failed": 0,
+  "results": [
+    {
+      "id": "C1",
+      "claim": "Every shop on the street is an Active agent in the CIS-8004 Agent Registry <12802,0>",
+      "pass": true,
+      "detail": "agents #1406, #1526, #1527, #1543 are Active in the registry (1 opened by outside owners)",
+      "ms": 4886
+    },
+    {
+      "id": "C2",
+      "claim": "Each shop's Agent Card, served by the site, hashes to the metadata hash pinned on chain",
+      "pass": true,
+      "detail": "#1406 2b74e6ff06b7…, #1526 70db32a318fb…, #1527 4b08f0358d7d…, #1543 7ff24a44f591…",
+      "ms": 2807
+    },
+    {
+      "id": "C3",
+      "claim": "The honest shops are owned by a Global FinReg business identity; the impostor by a personal one",
+      "pass": true,
+      "detail": "#1526 owner 4UVsGd… idp 4 (business); #1527 owner 4UVsGd… idp 4 (business); #1406 owner 3bV1C2… idp 0 (personal)",
+      "ms": 1577
+    },
+    {
+      "id": "C4",
+      "claim": "The live street trades with the two honest shops and walks away from the impostor",
+      "pass": true,
+      "detail": "#1526 and #1527 TRADE; #1406 WALK AWAY (\"owner 3bV1C2… holds only a personal identity, not a business one\")",
+      "ms": 410
+    },
+    {
+      "id": "C5",
+      "claim": "A shop's price quote is signed by its owner's account key and names the registry's wallet",
+      "pass": true,
+      "detail": "Small bouquet €1.8 verifies against 4UVsGd…'s keys; a halved price does not",
+      "ms": 2012
+    },
+    {
+      "id": "C6",
+      "claim": "Every transaction recorded in evidence/ is finalized on testnet and succeeded",
+      "pass": true,
+      "detail": "36 transactions finalized and successful",
+      "ms": 6299
+    },
+    {
+      "id": "C7",
+      "claim": "Each paid errand paid exactly its signed quote, in EUDemo, to the shop's till, with fees paid by Viale",
+      "pass": true,
+      "detail": "€1.8 Small bouquet (bd9b81c2…), €1.8 Small bouquet (159c5899…), €1.8 Small bouquet (51b425b5…), €1.8 Small bouquet (d5cb6cf4…), €1.8 Small bouquet (03c19209…), €1.8 Small bouquet (bf43ee0b…), €1.8 Small bouquet (2fe284ae…), €2.6 Ten tulips (8ce06ffd…)",
+      "ms": 2423
+    },
+    {
+      "id": "C8",
+      "claim": "Each errand log is sealed on chain: sha256(receipt || nonce) recomputed from the log matches the anchor",
+      "pass": true,
+      "detail": "10 logs match their anchors: errand-bottle-age-wrong-account-2026-11-27, errand-bouquet-business-proof-2026-11-27, errand-bouquet-signed-mandate-2026-11-26, errand-bouquet-wallet-signed-2026-11-26, errand-bouquet-x402-http-2026-11-27, errand-flowers-paid-2026-11-26, errand-flowers-quoted-2026-11-26, errand-flowers-registry-namesakes-2026-12-02, errand-impostor-2026-11-23, errand-tulips-from-page-2026-11-26",
+      "ms": 1430
+    },
+    {
+      "id": "C9",
+      "claim": "The errand sent to the impostor made no payment",
+      "pass": true,
+      "detail": "evidence/errand-impostor-2026-11-23.json: no payment, spent €0, log anchored 8b8838dcd3…",
+      "ms": 1
+    },
+    {
+      "id": "C10",
+      "claim": "The payment guard tests pass (budget, cap, expiry, checked shop, quoted price, 18+)",
+      "pass": true,
+      "detail": "17 tests pass",
+      "ms": 4105
+    },
+    {
+      "id": "C11",
+      "claim": "Check any agent: the same check runs on any registry agent, and its owner verdict matches the chain",
+      "pass": true,
+      "detail": "#1010 walk_away (personal owner), #600 trade (business owner), #1406 walk_away (personal owner), unknown #99999999 walk_away",
+      "ms": 6955
+    },
+    {
+      "id": "C12",
+      "claim": "Viale serves the check as an MCP server: tools/list and check_agent over JSON-RPC at /mcp",
+      "pass": true,
+      "detail": "tools check_agent, registry_owners; check_agent #1406 walk_away, #1527 trade",
+      "ms": 3628
+    },
+    {
+      "id": "C13",
+      "claim": "Errands run under a mandate signed by a human's own Concordium account; forged, over-limit or self-signed mandates are refused",
+      "pass": true,
+      "detail": "evidence/errand-bouquet-wallet-signed-2026-11-26.json: signed in a wallet by 3BLLTUG1… (no Viale key), verifies on chain, paid ≤ €3 cap; live site refused a wrong signature, a €50 budget and the agent signing for itself",
+      "ms": 2086
+    },
+    {
+      "id": "C14",
+      "claim": "Shops sell over HTTP x402: an unpaid POST /buy gets 402 with requirements matching the signed quote; the paid run settled on chain",
+      "pass": true,
+      "detail": "402 asks €1.8 EUDemo to 3HNiUGKv… with fee payer 3bV1C2T7…; changed price refused; evidence/x402-http-2026-11-27.json settled e7843e01… on chain",
+      "ms": 3162
+    },
+    {
+      "id": "C15",
+      "claim": "Open a shop: each shop opened by an outside owner carries a price list signed by its registry owner, and a quote off that list is refused",
+      "pass": true,
+      "detail": "#1543 \"Corner Kiosk\" list signed by 3HNiUG… (Walk away); off-list price refused",
+      "ms": 3919
+    },
+    {
+      "id": "C16",
+      "claim": "Each honest shop's owner proves which business it is: the proof next to its card verifies on chain, names the operator the street shows, and fails when copied to the impostor",
+      "pass": true,
+      "detail": "#1526 proves Viale Street Test ApS (DK); copy to #1406 refused; #1527 proves Viale Street Test ApS (DK); copy to #1406 refused",
+      "ms": 12795
+    },
+    {
+      "id": "C17",
+      "claim": "An 18+ proof made in the Concordium Browser Wallet verifies against the chain, and an edited copy does not",
+      "pass": true,
+      "detail": "evidence/age-proof-wallet-2026-11-27.json: 18+ proved from 3bfc6N… (did:ccd:testnet:idp:0); swapped challenge refused",
+      "ms": 9698
+    },
+    {
+      "id": "C18",
+      "claim": "Before every payment, code searches the whole Agent Registry for other agents using the shop's name, not just the street: the live index finds the impostor under the real Bottle Shop's name, and a paid errand searched before paying",
+      "pass": true,
+      "detail": "index of 1328 Active agents (950 cards read, from 2026-12-02T03:13:44.601Z) names #1406, #1526 \"The Bottle Shop\"; errand-flowers-registry-namesakes-2026-12-02.json searched 1328 agents before paying",
+      "ms": 1084
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Viale: Encode final submission
 
-Text for the "Checkpoint 2/2: Final Submissions" form on the Encode dashboard (my-programmes/concordium-trusted-agents-hackathon → Submit Now). One section per form field, in the form's order. Paste each block as it is. Every claim here is also in the [README](README.md) and checked by `npm run check:live` (17 of 17 passed on Nov 29: [evidence/check-live-2026-11-29.json](evidence/check-live-2026-11-29.json)).
+Text for the "Checkpoint 2/2: Final Submissions" form on the Encode dashboard (my-programmes/concordium-trusted-agents-hackathon → Submit Now). One section per form field, in the form's order. Paste each block as it is. Every claim here is also in the [README](README.md) and checked by `npm run check:live` (18 of 18 passed on Dec 2: [evidence/check-live-2026-12-02.json](evidence/check-live-2026-12-02.json)).
 
 **Deadline:** Wed Dec 9, 23:59 UTC (the form shows Thu Dec 10, 12:59 AM Lagos time).
 

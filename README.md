@@ -26,7 +26,7 @@ No wallet or sign-in needed. [JUDGES.md](JUDGES.md) has the same steps with more
 | Open [viale.nerom.site/errands](https://viale.nerom.site/errands), then any errand | Every errand with its receipt: the timeline, the signed mandate and quote, the x402 terms, the payment and the seal. **Verify this log on chain** recomputes the seal against the chain. |
 | Open [viale.nerom.site/shops/1543](https://viale.nerom.site/shops/1543) | **Corner Kiosk**, a shop opened through the public [/open](https://viale.nerom.site/open) flow (by our own test account, with a personal identity): registered, card pinned by the owner's wallet, badge valid, and **Walk away**, because no business stands behind it. |
 | Open [viale.nerom.site/proof](https://viale.nerom.site/proof) | The claims below with their latest PASS/FAIL, re-run by the server every 6 hours. |
-| `npm ci && npm run check:live` | PASS or FAIL for each claim below, checked against the live site and testnet. The last run, on Nov 29, passed all 17 ([evidence/check-live-2026-11-29.json](evidence/check-live-2026-11-29.json)). |
+| `npm ci && npm run check:live` | PASS or FAIL for each claim below, checked against the live site and testnet. The last run, on Dec 2, passed all 18 ([evidence/check-live-2026-12-02.json](evidence/check-live-2026-12-02.json)). |
 
 ## Claims
 
