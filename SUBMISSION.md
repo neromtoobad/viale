@@ -8,10 +8,10 @@ Text for the "Checkpoint 2/2: Final Submissions" form on the Encode dashboard (m
 
 - [x] Demo video uploaded (YouTube) and its link pasted in "Link to Demo Video"
 - [x] README line 7 updated with the video link
-- [ ] "Project Description" replaced: the one there now is the Checkpoint 1 idea text, which promises things we didn't build (consent in the ID app, an animated street)
+- [x] "Project Description" replaced: the one there now is the Checkpoint 1 idea text, which promises things we didn't build (consent in the ID app, an animated street)
 - [ ] Project image uploaded: [x/p1-street.png](x/p1-street.png)
-- [ ] All eight component boxes ticked
-- [ ] `npm run check:live` run once more on the day: all PASS
+- [x] All eight component boxes ticked
+- [x] `npm run check:live` run once more on the day: all PASS (Dec 2, 18 of 18)
 - [ ] viale.nerom.site up (Railway), and it stays up through judging on Dec 10–11
 
 ---
@@ -54,14 +54,14 @@ HOW AN ERRAND WORKS
 You tell the agent (Claude, claude-opus-5-5) what to buy, for example "a small bouquet from Viale Flowers", and sign its limits with your Concordium account in a browser wallet: budget, per-payment cap, expiry, and optionally which shops. Without a wallet, Viale's demo account signs, and the page says so. Then:
 
 1. Find: the agent looks up shops in Concordium's Agent Registry (CIS-8004) through the hosted Registry MCP.
-2. Check: each shop must be an Active agent with a valid Verified by Concordium badge, owned by an account with a Global FinReg business identity, and its owner must prove which business it is with a zero-knowledge presentation of its legal name from that identity (ours: Viale Street Test ApS, Denmark). The street has a planted copy of "The Bottle Shop" with a valid badge but a personal-identity owner: the agent walks away before any money moves. If several agents use one name, it pays none until all are checked, and pays neither if two different businesses pass.
+2. Check: each shop must be an Active agent with a valid Verified by Concordium badge, owned by an account with a Global FinReg business identity, and its owner must prove which business it is with a zero-knowledge presentation of its legal name from that identity (ours: Viale Street Test ApS, Denmark). The street has a planted copy of "The Bottle Shop" with a valid badge but a personal-identity owner: the agent walks away before any money moves. Before it pays, code searches the whole registry (all 1,300+ active agents' cards) for other agents using the shop's name, pays none until all of them are checked, and pays neither if two different businesses pass.
 3. Quote: the shop signs the price with its owner's Concordium account key; the agent checks the signature against the owner's keys on chain. The model never picks the amount: pay_shop takes only a quote id.
 4. Pay: the agent buys over HTTP x402. The shop answers 402; code checks the requirements match the signed quote and the shop's registered agent wallet, then pays exactly that price in EUDemo (a Protocol-Level Token). Viale's facilitator pays the fee as a sponsored transaction, so the agent holds no CCD.
 5. Seal: sha256 of the full errand log plus a random nonce goes on chain with register-data. Anyone can re-check a log against its seal at viale.nerom.site/verify.
 
 Code, not the model, makes every decision that moves money. It refuses an unsigned or forged mandate, going over budget or the per-payment cap, an expired mandate, an unchecked shop, a different wallet, and a second payment for one quote. For shops that sell 18+ goods, the agent asks its human for a zero-knowledge 18+ proof from the Concordium Browser Wallet and refuses to pay without one.
 
-The check also works on its own. viale.nerom.site/check runs it on any of the ~1,250 agents in the testnet registry, and other agents can call it before they pay, over MCP (check_agent at viale.nerom.site/mcp) or A2A. Any business can open its own shop on the street from its own wallet at viale.nerom.site/open.
+The check also works on its own. viale.nerom.site/check runs it on any of the ~1,330 agents in the testnet registry, and other agents can call it before they pay, over MCP (check_agent at viale.nerom.site/mcp) or A2A. Any business can open its own shop on the street from its own wallet at viale.nerom.site/open.
 
 TRY IT (no wallet or sign-in needed)
 - Open https://viale.nerom.site and click "Small bouquet": a real errand on testnet, step by step, with an explorer link for the payment and the seal. The street runs one errand at a time, 6 an hour. Optional: "Connect wallet" to sign the limits yourself.
