@@ -57,14 +57,15 @@ Live on testnet: viale.nerom.site
 
 (279 of 280 characters, so nothing hides behind "Show more". Same errand as the P3 image: evidence/errand-bouquet-business-proof-2026-11-27.json.)
 
-## P5 · Open source + verify it yourself (no image; quote P4)
+## P5 · Don't trust us, check it (no image; quote P4)
 
-Viale is open source, and the video is up.
+Don't trust our posts. Check them.
 
-Don't take our word for it. One command, no keys, checks our 18 claims against the live site and @Concordium testnet. All 18 pass today.
+Viale is open source. One command, no keys or wallet, tests 18 claims against @Concordium testnet: signed prices, verified business owners, the sealed errand logs.
+
+18 of 18 pass.
 
 Code: github.com/neromtoobad/viale
-Video (2:53): youtu.be/TklC_JnCdUc
-Live: viale.nerom.site
+Video: youtu.be/TklC_JnCdUc
 
-(279 of 280 characters, counting each link as 23. "One command" = `npm run check:live`, README line 29; the Dec 2 run passed 18 of 18: evidence/check-live-2026-12-02.json. A quote post shows the quoted P4 instead of a link card, so all three links show as plain text.)
+(277 of 280 characters, counting each link as 23. The live link is left out because the quoted P4 already shows it. "One command" = `npm run check:live` (README line 29): the price signatures are C5, the business owners C16, the seals C8. The Dec 2 run passed 18 of 18: evidence/check-live-2026-12-02.json, and the live /proof page re-runs it every 6 hours. A quote post shows P4 instead of a link card.)
