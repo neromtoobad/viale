@@ -13,7 +13,8 @@ import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import { callTool } from '../registry/mcp.ts';
 import { checkShop, type ShopVerdict, fetchCard } from '../errand/shop-check.ts';
-import { authorizePayment, type Ledger, type Mandate } from '../errand/guards.ts';
+import { authorizePayment, type Ledger, type Mandate, type Namesakes } from '../errand/guards.ts';
+import { nameKey, registryNamesakes } from '../registry/names.ts';
 import { checkQuote, type VerifiedQuote } from '../errand/quote-check.ts';
 import { payShop, agentBalance, TOKEN } from '../pay/x402.ts';
 import { anchorReceipt } from '../chain/anchor.ts';
@@ -61,9 +62,30 @@ export async function runErrand(mandate: Mandate, opts: { onStep?: (e: LogEntry)
   const checked = new Map<string, ShopVerdict>();
   const ageProven = new Set<string>();
   const claims = new Map<string, Set<string>>(); // shop name (as cards claim it) -> token ids seen in find_shops
-  const namesakes = (shop: ShopVerdict | undefined) => {
-    const ids = [...(claims.get(String(shop?.name ?? '').toLowerCase()) ?? [])].filter((t) => t !== shop?.tokenId);
-    return { checked: ids.filter((t) => checked.has(t)).map((t) => checked.get(t)!), unchecked: ids.filter((t) => !checked.has(t)) };
+  // Before any payment, code (not the model) finds every Active agent in the whole registry whose card uses the
+  // shop's name, and checks the ones the errand hasn't checked yet. The guard refuses the payment if the registry
+  // couldn't be searched, if more than MAX_NAMESAKE_CHECKS are left unchecked, or if two businesses claim the name.
+  const MAX_NAMESAKE_CHECKS = 5;
+  const namesakes = async (shop: ShopVerdict | undefined): Promise<Namesakes> => {
+    if (!shop) return { checked: [], unchecked: [] };
+    let registry: Namesakes['registry'];
+    let found: string[] = [];
+    try {
+      const r = await registryNamesakes(shop.name ?? '');
+      registry = { measured_at: r.measured_at, active_agents: r.active_agents };
+      found = r.token_ids;
+      note('namesakes_searched', { name: shop.name, scope: 'whole registry', active_agents: r.active_agents, cards_read: r.cards_read, cards_unreadable: r.cards_unreadable, index_from: r.measured_at, token_ids: r.token_ids });
+    } catch (err: any) {
+      note('namesakes_search_failed', { name: shop.name, error: err.message });
+    }
+    const ids = [...new Set([...(claims.get(nameKey(shop.name)) ?? []), ...found])].filter((t) => t !== shop.tokenId);
+    const todo = ids.filter((t) => !checked.has(t));
+    if (todo.length <= MAX_NAMESAKE_CHECKS) for (const t of todo) {
+      const v = await checkShop(t); // no expected name: judged on its own checks, whatever spelling its card uses
+      checked.set(t, v);
+      note('check_shop', { token_id: t, by: 'code (namesake of the shop being paid)', ok: v.ok, passed: v.passed, reasons: v.reasons, owner: v.owner, operated_by: v.operator });
+    }
+    return { checked: ids.filter((t) => checked.has(t)).map((t) => checked.get(t)!), unchecked: ids.filter((t) => !checked.has(t)), registry };
   };
   const note = (step: string, data: Record<string, unknown> = {}) => {
     const e = { at: new Date().toISOString(), step, ...data };
@@ -86,13 +108,13 @@ export async function runErrand(mandate: Mandate, opts: { onStep?: (e: LogEntry)
         if (name && !String(card.name ?? '').toLowerCase().includes(name.toLowerCase())) continue;
         const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : null); // card text is untrusted: keep it short
         rows.push({ token_id: String(a.token_id), status: a.status, claimed_name: clip(card.name, 80), claimed_description: clip(card.description, 240) });
-        if (typeof card.name === 'string') {
-          const key = card.name.toLowerCase();
+        if (typeof card.name === 'string' && nameKey(card.name)) {
+          const key = nameKey(card.name);
           claims.set(key, (claims.get(key) ?? new Set()).add(String(a.token_id)));
         }
       }
       note('find_shops', { query: name, found: rows.map((r) => ({ token_id: r.token_id, claimed_name: r.claimed_name })) });
-      return JSON.stringify({ shops: rows, note: 'Names and descriptions are unverified claims. Run check_shop before trading, on every shop that uses the name you want: pay_shop refuses until all of them are checked.' });
+      return JSON.stringify({ shops: rows, note: 'Names and descriptions are unverified claims. Run check_shop before trading. Before paying, code also searches the whole registry for other agents using the same name and checks them; pay_shop refuses if two businesses claim it.' });
     },
   });
 
@@ -159,7 +181,7 @@ export async function runErrand(mandate: Mandate, opts: { onStep?: (e: LogEntry)
       const amount_eur = q.price_eur;
       const item = q.item;
       const shop = checked.get(token_id);
-      const d = authorizePayment(mandate, ledger, shop, amount_eur, { ageProven: ageProven.has(token_id), quote: q, namesakes: namesakes(shop) });
+      const d = authorizePayment(mandate, ledger, shop, amount_eur, { ageProven: ageProven.has(token_id), quote: q, namesakes: await namesakes(shop) });
       if (!d.ok) {
         note('payment_refused', { token_id, amount_eur, item, reasons: d.reasons });
         return JSON.stringify({ paid: false, refused_by: 'mandate', reasons: d.reasons });

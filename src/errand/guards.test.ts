@@ -16,10 +16,13 @@ const quoteFor = (price: number, extra: Partial<VerifiedQuote> = {}): VerifiedQu
   v: 1, kind: 'viale-quote', quote_id: 'q-' + price, shop_token_id: '1', shop_owner: '4UVs', pay_to: '3HNi',
   sku: 'house-red', item: 'House red', price_eur: price, expires_at: '2099-01-01T00:00:00Z', verified: true, ...extra,
 });
+// The whole-registry name search pay_shop runs before every payment (src/registry/names.ts), just made.
+const searched = (agoMs = 0) => ({ measured_at: new Date(Date.now() - agoMs).toISOString(), active_agents: 1328 });
 const pay = (amount: number, o: { shop?: ShopVerdict; ledger?: Ledger; m?: Mandate; quote?: VerifiedQuote | null; ageProven?: boolean } = {}) =>
   authorizePayment(o.m ?? mandate, o.ledger ?? fresh(), 'shop' in o ? o.shop : goodShop, amount, {
     ageProven: o.ageProven,
     quote: o.quote === null ? undefined : (o.quote ?? quoteFor(amount)),
+    namesakes: { checked: [], unchecked: [], registry: searched() },
   });
 const why = (d: ReturnType<typeof pay>) => (d.ok ? '' : d.reasons.join(' | '));
 
@@ -112,7 +115,7 @@ test('two businesses using one shop name: pay neither until every namesake is ch
   const real = { ...goodShop, operator: op('Viale Street Test ApS') };
   const copycat: ShopVerdict = { ...goodShop, tokenId: '9', operator: op('Copycat ApS') };
   const payReal = (namesakes: { checked: ShopVerdict[]; unchecked: string[] }) =>
-    authorizePayment(mandate, fresh(), real, 2, { quote: quoteFor(2), namesakes });
+    authorizePayment(mandate, fresh(), real, 2, { quote: quoteFor(2), namesakes: { ...namesakes, registry: searched() } });
   assert.deepEqual(payReal({ checked: [], unchecked: [] }), { ok: true });
   assert.match(why(payReal({ checked: [], unchecked: ['9'] })), /#9\) and were not checked yet/);
   assert.match(why(payReal({ checked: [copycat], unchecked: [] })), /more than one business claims the name "The Bottle Shop": Viale Street Test ApS \(#1\) and Copycat ApS \(#9\)/);
@@ -120,4 +123,13 @@ test('two businesses using one shop name: pay neither until every namesake is ch
   assert.deepEqual(payReal({ checked: [{ ...impostor, tokenId: '1406' }], unchecked: [] }), { ok: true });
   // The same business under two agents is fine.
   assert.deepEqual(payReal({ checked: [{ ...real, tokenId: '1527' }], unchecked: [] }), { ok: true });
+});
+
+test('refuses to pay until the whole registry was searched for the shop name, and recently', () => {
+  const payWith = (registry?: { measured_at: string; active_agents: number }) =>
+    authorizePayment(mandate, fresh(), goodShop, 2, { quote: quoteFor(2), namesakes: { checked: [], unchecked: [], registry } });
+  assert.match(why(payWith(undefined)), /Agent Registry was not searched for other agents using the name "The Bottle Shop"/);
+  assert.match(why(authorizePayment(mandate, fresh(), goodShop, 2, { quote: quoteFor(2) })), /was not searched/);
+  assert.match(why(payWith(searched(16 * 60_000))), /more than 15 minutes old/);
+  assert.deepEqual(payWith(searched(14 * 60_000)), { ok: true });
 });

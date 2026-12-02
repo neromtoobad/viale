@@ -17,8 +17,12 @@ export type Mandate = {
 
 export type Ledger = { spentEur: number; payments: { tokenId: string; amount: number; tx: string; quoteId?: string }[] };
 
-/** Other registry agents whose cards use the same shop name: the ones this errand checked, and the ones it didn't. */
-export type Namesakes = { checked: ShopVerdict[]; unchecked: string[] };
+/** Other registry agents whose cards use the same shop name: the ones this errand checked, and the ones it didn't.
+ *  `registry` says the whole Agent Registry was searched for the name (src/registry/names.ts), and when. */
+export type Namesakes = { checked: ShopVerdict[]; unchecked: string[]; registry?: { measured_at: string; active_agents: number } };
+
+/** How old the registry name search may be when a payment is made. */
+export const NAME_INDEX_MAX_AGE_MS = 15 * 60_000;
 
 export type Decision = { ok: true } | { ok: false; reasons: string[] };
 
@@ -42,6 +46,9 @@ export function authorizePayment(m: Mandate, ledger: Ledger, shop: ShopVerdict |
     // Two agents can use one shop name. Pay only when every agent using it was checked, and all that passed
     // proved the same business; if two businesses claim the name, the agent can't tell which one the human meant.
     const ns = opts.namesakes;
+    if (!ns?.registry) reasons.push(`the Agent Registry was not searched for other agents using the name "${shop.name}"`);
+    else if (now.getTime() - Date.parse(ns.registry.measured_at) > NAME_INDEX_MAX_AGE_MS)
+      reasons.push(`the registry search for other agents named "${shop.name}" is from ${ns.registry.measured_at}, more than ${NAME_INDEX_MAX_AGE_MS / 60_000} minutes old`);
     if (ns?.unchecked.length) reasons.push(`other agents also call themselves "${shop.name}" (#${ns.unchecked.join(', #')}) and were not checked yet`);
     const businesses = new Map<string, string>();
     for (const s of [shop, ...(ns?.checked ?? [])]) if (s.ok && s.operator) businesses.set(`${s.operator.legal_name}|${s.operator.country}`, `${s.operator.legal_name} (#${s.tokenId})`);
