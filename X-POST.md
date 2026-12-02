@@ -57,15 +57,26 @@ Live on testnet: viale.nerom.site
 
 (279 of 280 characters, so nothing hides behind "Show more". Same errand as the P3 image: evidence/errand-bouquet-business-proof-2026-11-27.json.)
 
-## P5 · Don't trust us, check it (no image; quote P4)
+## P5 · Don't trust us, check it (long post, needs X Premium; no image; quote P4)
 
 Don't trust our posts. Check them.
 
-Viale is open source. One command, no keys or wallet, tests 18 claims against @Concordium testnet: signed prices, verified business owners, the sealed errand logs.
+Viale is an AI errand agent that only pays shops it has checked on @Concordium. The whole thing is open source.
 
-18 of 18 pass.
+Clone it and run npm run check:live. No keys, no wallet. It tests 18 claims against the live site and Concordium testnet, including:
+
+→ every shop on the street is a real agent in Concordium's Agent Registry
+→ the honest shops are owned by verified businesses; the copycat Bottle Shop by a personal account
+→ the errand sent to the copycat paid nothing
+→ every payment on record matched the price the shop signed, to the cent
+→ every errand log still matches the seal it left on chain
+→ before paying, code searched the whole registry, all 1,300+ agents, for another shop using the same name
+
+18 of 18 pass. The site re-runs the check every 6 hours, so you can see when it last passed: viale.nerom.site/proof
 
 Code: github.com/neromtoobad/viale
-Video: youtu.be/TklC_JnCdUc
+Video (2:53): youtu.be/TklC_JnCdUc
 
-(277 of 280 characters, counting each link as 23. The live link is left out because the quoted P4 already shows it. "One command" = `npm run check:live` (README line 29): the price signatures are C5, the business owners C16, the seals C8. The Dec 2 run passed 18 of 18: evidence/check-live-2026-12-02.json, and the live /proof page re-runs it every 6 hours. A quote post shows P4 instead of a link card.)
+Built for the @encodeclub × @Concordium Trusted Agents hackathon.
+
+(994 characters, counting each link as 23, so X Premium is needed. The timeline cuts at "Show more" after about 280 characters, and the hook, the one-line pitch and the command come before the cut. Each arrow is a checked claim in tools/check-live.ts: C1, C3, C9, C7, C8, C18. The registry had 1,330 active agents on Dec 2 (/api/namesakes). The Dec 2 run passed 18 of 18 (evidence/check-live-2026-12-02.json), and /proof re-runs it every 6 hours.)
