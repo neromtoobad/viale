@@ -3,7 +3,7 @@
 Account: @NeromStudio. Every claim below is live on viale.nerom.site or in this repo.
 Check the handles in the composer's mention list before posting: @encodeclub, @Concordium.
 Every post tags @Concordium in the body and quotes the previous Viale post (P2 quotes P1, P3 quotes P2, and so on).
-Posted: P1 https://x.com/NeromStudio/status/2126028217509138679 · P2 https://x.com/NeromStudio/status/2126390605655822460 · P3 https://x.com/NeromStudio/status/2127080885417611472
+Posted: P1 https://x.com/NeromStudio/status/2126028217509138679 · P2 https://x.com/NeromStudio/status/2126390605655822460 · P3 https://x.com/NeromStudio/status/2127080885417611472 · P4 https://x.com/NeromStudio/status/2127477770145964537 · P5 https://x.com/NeromStudio/status/2128020982807879926
 
 ## P1 · Launch (image: x/p1-street.png)
 
