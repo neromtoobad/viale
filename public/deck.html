@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viale · Deck</title>
+<meta name="description" content="Viale: an AI errand agent that checks every shop on Concordium before it pays. The hackathon deck.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --night: #2B1D12;
+  --night2: #3A2819;
+  --nightline: #574129;
+  --ink: #2A1D13;
+  --paper: #F4EDE1;
+  --paper2: #EADFCC;
+  --card: #FBF6EC;
+  --line: #DCCDB4;
+  --brass: #C9A15A;
+  --brassdk: #7A5B1E;
+  --muted: #5E4B3A;
+  --soft: #DCCDB4;
+  --ok: #22744B;
+  --okbg: #E4F1E8;
+  --bad: #AE3B27;
+  --badbg: #F8E4DE;
+}
+
+body { font-family: 'Geist', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Geist', Arial, sans-serif;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  box-sizing: border-box;
+}
+section.night { background: var(--night); color: var(--paper); }
+section.sand { background: var(--paper2); }
+
+h1 { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -3px; margin: 0; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; letter-spacing: -1.5px; margin: 0; }
+h3 { font-size: 36px; font-weight: 600; line-height: 1.2; margin: 0; }
+p { font-size: 30px; line-height: 1.4; margin: 0; color: var(--muted); }
+.night p { color: var(--soft); }
+
+.head { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { font-family: 'Geist Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; color: var(--brassdk); }
+.night .eyebrow { color: var(--brass); }
+.lede { font-size: 40px; line-height: 1.3; color: var(--ink); }
+.night .lede { color: var(--paper); }
+.small { font-size: 26px; line-height: 1.35; }
+.mono { font-family: 'Geist Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.4; }
+.night .mono { color: var(--brass); }
+.brassline { color: var(--brassdk); }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot .mono { color: var(--muted); }
+.night .foot .mono { color: #A8957C; }
+.pg::after { content: counter(page); }
+
+/* cards */
+.row { display: flex; gap: 32px; }
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.night .card { background: var(--night2); border-color: var(--nightline); }
+.big { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -3px; color: var(--ink); }
+.night .big { color: var(--paper); }
+.night .card .big { color: var(--paper); }
+.card .num { font-family: 'Geist Mono', 'Courier New', monospace; font-size: 24px; color: var(--brassdk); }
+.night .card .num { color: var(--brass); }
+
+/* pills */
+.pill { font-size: 26px; font-weight: 500; padding: 8px 20px; border-radius: 999px; align-self: flex-start; }
+.pill.ok { background: var(--okbg); color: var(--ok); }
+.pill.bad { background: var(--badbg); color: var(--bad); }
+
+/* cover */
+.cover { justify-content: flex-end; gap: 28px; }
+.cover .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.cover .shade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(0deg, rgba(43,29,18,0.97) 0%, rgba(43,29,18,0.88) 40%, rgba(43,29,18,0) 72%); }
+.brand { display: flex; align-items: center; gap: 24px; }
+.brand img { width: 72px; height: 72px; border-radius: 18px; }
+.cover .lede { width: 1300px; }
+
+/* image panels */
+.shot { border-radius: 24px; object-fit: contain; }
+.split { display: flex; gap: 64px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+
+/* refusals list */
+.refuse { margin: 0; padding-left: 36px; font-size: 30px; line-height: 1.35; color: var(--ink); }
+.refuse li { margin-bottom: 10px; }
+
+/* steps */
+.steps { display: flex; gap: 24px; }
+.steps .card { padding: 32px; gap: 14px; }
+.steps .card p { font-size: 26px; line-height: 1.35; }
+.steps .card .mono { font-size: 24px; }
+
+/* grid tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.tiles .card { padding: 32px; gap: 12px; }
+.tiles .card p { font-size: 26px; line-height: 1.35; }
+
+/* plan grid */
+.plan { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.plan .item { display: flex; flex-direction: column; gap: 8px; }
+
+/* table */
+table { font-size: 26px; color: var(--ink); width: 1664px; }
+
+/* links */
+.links { display: flex; flex-direction: column; gap: 0; }
+.link { display: flex; gap: 48px; padding: 22px 0; border-top: 2px solid var(--nightline); align-items: baseline; }
+.link .k { width: 260px; }
+.link .v { font-size: 36px; color: var(--paper); }
+.link .v a { color: var(--paper); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.rise { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+
+html, body { margin: 0; height: 100%; background: #1E140C; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: center; }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#stage > section:not(.on) { display: none !important; }
+aside { display: none; }
+ul { margin: 0; }
+.pg::after { content: none; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; justify-content: center; gap: 16px; font: 500 15px/1 'Geist', Arial, sans-serif; color: #DCCDB4; }
+#bar button { background: #3A2819; color: #F4EDE1; border: 1px solid #574129; border-radius: 999px; width: 40px; height: 34px; font-size: 18px; cursor: pointer; }
+#bar button:hover { background: #574129; }
+#bar a { color: #C9A15A; text-decoration: none; margin-left: 8px; }
+#count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+
+</style>
+</head>
+<body>
+<!-- Built from the Slides deck in the Viale submission; arrow keys, click or swipe to move. -->
+<div id="stage">
+<section id="cover" class="night cover">
+<img class="bg" src="/deck/street-dusk.jpg" alt="Viale’s street at dusk: a wine shop, an empty copycat shop and a flower shop on a cobbled street">
+<div class="shade"></div>
+<div class="brand rise" style="--i:0"><img src="/deck/viale-icon.png" alt="Viale logo"><p class="eyebrow">Encode × Concordium · Trusted Agents Hackathon</p></div>
+<h1 class="rise" style="--i:1">Viale</h1>
+<p class="lede rise" style="--i:2">An AI errand agent that checks every shop on Concordium before it pays.</p>
+<p class="mono rise" style="--i:3">Live on testnet · viale.nerom.site</p>
+<aside>Viale is a street of shops. You give an AI agent an errand, like “buy a small bouquet”, and before it pays any shop it checks that shop on Concordium: is it a registered agent, does a verified business own it, and is the price the one the owner signed. Everything you’ll see runs live on Concordium testnet.</aside>
+</section>
+<section id="problem">
+<div class="head"><p class="eyebrow">The problem</p><h2>An agent that pays for you has to know who it’s paying.</h2></div>
+<div class="row">
+<div class="card rise" style="--i:0"><h3>A name proves nothing</h3><p>Anyone can register an agent called “The Bottle Shop”.</p></div>
+<div class="card rise" style="--i:1"><h3>A badge proves the card</h3><p>Verified by Concordium shows the agent’s card hasn’t changed. Not who owns it.</p></div>
+<div class="card rise" style="--i:2"><p class="big">29</p><p>of 1,254 active agents in the testnet registry had an owner with a business identity (Nov 27).</p></div>
+</div>
+<p class="lede rise" style="--i:3">And a model that sets its own amounts can overpay. Our first errand did.</p>
+<div class="foot"><p class="mono">Viale · the problem</p><p class="mono pg"></p></div>
+<aside>Three gaps. Names are free to copy. The Verified by Concordium badge proves an agent’s card is unchanged, but says nothing about who owns the agent. When we counted on Nov 27, only 29 of 1,254 active registry agents were owned by an account with a business identity. And when the model chose the payment amount itself, our very first errand overpaid.</aside>
+</section>
+<section id="copycat" class="sand">
+<div class="head"><p class="eyebrow">The copycat</p><h2>Same name. Same menu. About 20% cheaper.</h2></div>
+<div class="split">
+<img class="shot rise" style="--i:0; width:1000px; height:380px" src="/deck/two-bottle-shops.jpg" alt="Viale’s street with two shops both signed The Bottle Shop: #1526 marked Business ID, Trade, and the run-down #1406 marked Personal ID, Walk away, beside Viale Flowers #1527 marked Business ID, Trade">
+<div class="col" style="width:600px">
+<p class="pill ok rise" style="--i:1">#1526 · Business ID · Trade</p>
+<p class="pill bad rise" style="--i:2">#1406 · Personal ID · Walk away</p>
+<p class="rise" style="--i:3">The agent reads each owner’s identity provider on chain and walks away before any money moves.</p>
+</div>
+</div>
+<h3 class="rise" style="--i:4">Anyone can copy a name. Nobody can copy a verified business identity.</h3>
+<div class="foot"><p class="mono">Viale · the copycat</p><p class="mono pg"></p></div>
+<aside>We planted a copycat on our own street. Agent 1406 is also called The Bottle Shop, with the same menu and lower prices, and its Verified by Concordium badge is valid. But its owner’s account has a personal identity, not a business one. The agent reads that from the chain and walks away. The honest Bottle Shop, 1526, is owned by an account with a Global FinReg business identity.</aside>
+</section>
+<section id="errand" class="night">
+<div class="head"><p class="eyebrow">How an errand works</p><h2>Five steps. Code moves the money.</h2></div>
+<div class="steps">
+<div class="card rise" style="--i:0"><p class="num">01</p><h3>Find</h3><p>Looks up shops in Concordium’s Agent Registry.</p><p class="mono">Registry MCP</p></div>
+<div class="card rise" style="--i:1"><p class="num">02</p><h3>Check</h3><p>Valid badge, a business ID owner, and a ZK proof of its legal name.</p><p class="mono">Concordium ID</p></div>
+<div class="card rise" style="--i:2"><p class="num">03</p><h3>Quote</h3><p>The owner signs the price. The signature is checked on chain.</p><p class="mono">Account keys</p></div>
+<div class="card rise" style="--i:3"><p class="num">04</p><h3>Pay</h3><p>Exactly the signed price, in test euros, over x402.</p><p class="mono">x402 · PLT · sponsored</p></div>
+<div class="card rise" style="--i:4"><p class="num">05</p><h3>Seal</h3><p>The hash of the whole errand log goes on chain.</p><p class="mono">register-data</p></div>
+</div>
+<p class="lede rise" style="--i:5">The model never picks an amount: pay_shop takes only a quote id.</p>
+<div class="foot"><p class="mono">Viale · an errand</p><p class="mono pg"></p></div>
+<aside>Find: the agent, Claude, searches the Agent Registry through the hosted Registry MCP. Check: the shop must be Active with a valid badge, owned by a Global FinReg business identity, and prove its legal name with a zero-knowledge presentation. Quote: the shop signs the price with its owner’s account key and code checks that signature against the keys on chain. Pay: HTTP x402, the shop answers 402, code checks the requirements match the quote, pays in EUDemo, fees sponsored so the agent holds no CCD. Seal: sha256 of the log plus a nonce goes on chain with register-data.</aside>
+</section>
+<section id="code">
+<div class="head"><p class="eyebrow">Code, not the model</p><h2>The model asks. Code decides.</h2></div>
+<div class="split" style="align-items:flex-start">
+<div class="col rise" style="--i:0; width:740px">
+<p class="brassline">pay_shop refuses:</p>
+<ul class="refuse">
+<li>an unsigned or forged mandate</li>
+<li>going over the budget or the per-payment cap</li>
+<li>an expired mandate</li>
+<li>an unchecked shop, or a different wallet</li>
+<li>any price but the signed quote</li>
+<li>a second payment for one quote</li>
+<li>an 18+ shop without a zero-knowledge 18+ proof</li>
+</ul>
+<p class="small">34 tests in the repo, 17 of them on the payment guards.</p>
+</div>
+<img class="shot rise" style="--i:1; width:860px; height:455px" src="/deck/errand-steps.png" alt="A live Viale errand step by step: limits signed, shop found in the Agent Registry, six checks passed, a signed quote for a small bouquet at €1.80, then paid €1.80 over x402. A receipt on the right lists the payment and the log seal on chain.">
+</div>
+<div class="foot"><p class="mono">Viale · code decides</p><p class="mono pg"></p></div>
+<aside>Every decision that moves money is code. You sign the limits once: budget, per-payment cap, expiry, optionally which shops. If the model asks to pay three euros for a one-eighty bouquet, code refuses. The screenshot is a real errand: six checks, a signed quote at one euro eighty, paid exactly that, with the payment and the seal on chain.</aside>
+</section>
+<section id="namesake" class="night">
+<div class="head"><p class="eyebrow">New this week</p><h2>Before every payment, code searches the whole registry for the shop’s name.</h2></div>
+<div class="row">
+<div class="card rise" style="--i:0"><p class="big">1,330</p><p>active agents in the testnet registry, all searched</p></div>
+<div class="card rise" style="--i:1"><p class="big">~950</p><p>agent cards readable, grouped by the name they claim</p></div>
+<div class="card rise" style="--i:2"><p class="big">15 min</p><p>the oldest search it will pay on</p></div>
+</div>
+<p class="rise" style="--i:3">The registry’s own search matches card links, not names, so Viale reads every agent’s card into a name index every 10 minutes. Namesakes the model skipped get the full check. Two businesses on one name: it pays neither.</p>
+<p class="mono rise" style="--i:4">viale.nerom.site/api/namesakes?name=The Bottle Shop → #1406, #1526</p>
+<div class="foot"><p class="mono">Viale · whole-registry name check</p><p class="mono pg"></p></div>
+<aside>The copycat on our street is easy to find. A copycat elsewhere in the registry isn’t, because the registry search matches card links and token ids, not names. So Viale reads every active agent’s card, about 1,330 agents and roughly 950 readable cards, into a name index that refreshes every ten minutes. The payment guard refuses unless that search is under fifteen minutes old. The live endpoint shows the planted copy 1406 next to the real 1526.</aside>
+</section>
+<section id="open-check">
+<div class="head"><p class="eyebrow">Not just our street</p><h2>Any agent can run the check before it pays.</h2></div>
+<div class="row">
+<div class="card rise" style="--i:0"><p class="num">/check</p><h3>On any agent</h3><p class="small">Any of the ~1,330 agents in the testnet registry, in the browser.</p></div>
+<div class="card rise" style="--i:1"><p class="num">/mcp</p><h3>Over MCP</h3><p class="small">Other agents call check_agent before they pay.</p></div>
+<div class="card rise" style="--i:2"><p class="num">/a2a</p><h3>Over A2A</h3><p class="small">The check is an A2A agent with its own agent card.</p></div>
+<div class="card rise" style="--i:3"><p class="num">/open</p><h3>Open a shop</h3><p class="small">A business registers from its own wallet and signs its own prices.</p></div>
+</div>
+<div class="row rise" style="--i:4; gap:24px">
+<p class="pill bad">/check/1010 · badge valid, personal owner · Walk away</p>
+<p class="pill ok">/check/600 · business owner · Trade</p>
+</div>
+<p class="lede rise" style="--i:5">One question, asked before any money moves: does a verified business stand behind this agent?</p>
+<div class="foot"><p class="mono">Viale · open check</p><p class="mono pg"></p></div>
+<aside>The shop check isn’t locked inside our street. Anyone can run it on any registry agent at viale.nerom.site/check. Agent 1010, another team’s agent, has a valid badge but a personal owner, so the verdict is walk away. Agent 600 has a business owner, so trade. Other agents can call the same check over MCP or A2A, and a business can open its own shop on the street from its own wallet, without Viale ever holding its key.</aside>
+</section>
+<section id="proof" class="night">
+<div class="head"><p class="eyebrow">Don’t trust us. Check it.</p><h2>One command checks every claim against testnet.</h2></div>
+<div class="split" style="align-items:flex-start">
+<div class="col rise" style="--i:0; width:620px">
+<p class="big" style="font-size:200px">18/18</p>
+<p>claims pass. No keys, no wallet.</p>
+</div>
+<div class="col rise" style="--i:1; width:980px">
+<p class="mono">npm ci &amp;&amp; npm run check:live</p>
+<p>Shops are Active registry agents. Owners hold business IDs. The copycat errand paid nothing. Every payment matched its signed quote. Every log still matches its seal. Before paying, the whole registry was searched for the shop’s name.</p>
+<p class="mono">viale.nerom.site/proof re-runs it every 6 hours</p>
+</div>
+</div>
+<p class="small rise" style="--i:2">A €1.80 errand on CCDExplorer: payment bd9b81…061c, log seal 4492d5…0419. Each errand log can be re-checked at viale.nerom.site/verify.</p>
+<div class="foot"><p class="mono">Viale · proof</p><p class="mono pg"></p></div>
+<aside>We don’t ask judges to trust slides or posts. The repo has a checker, tools/check-live.ts, that tests eighteen claims from the README against the live site and Concordium testnet, with no keys or wallet. It passed eighteen of eighteen today. The live proof page re-runs it every six hours. Every errand ends with a seal: the hash of its full log on chain, so editing any line of the log later breaks the match.</aside>
+</section>
+<section id="components">
+<div class="head"><p class="eyebrow">Concordium, end to end</p><h2>All eight components, in the main flow.</h2></div>
+<div class="tiles">
+<div class="card rise" style="--i:0"><h3>Concordium ID</h3><p>Business ID made in code. ZK proofs of the business name and of 18+.</p></div>
+<div class="card rise" style="--i:1"><h3>Agent Registry and badge</h3><p>Every shop is a CIS-8004 agent. The badge is checked on every errand.</p></div>
+<div class="card rise" style="--i:2"><h3>x402 payments</h3><p>Shops answer 402. The agent pays only the signed quote.</p></div>
+<div class="card rise" style="--i:3"><h3>Protocol-Level Tokens</h3><p>Paid in EUDemo, Concordium’s test euro.</p></div>
+<div class="card rise" style="--i:4"><h3>Sponsored transactions</h3><p>Viale pays the fees. The agent holds no CCD.</p></div>
+<div class="card rise" style="--i:5"><h3>Registry MCP</h3><p>Find, register, pin cards, set wallets, list.</p></div>
+<div class="card rise" style="--i:6"><h3>A2A</h3><p>The shop check is an A2A agent other agents can call.</p></div>
+<div class="card rise" style="--i:7"><h3>Signing and seals</h3><p>Signed limits, quotes and price lists. Logs sealed with register-data.</p></div>
+</div>
+<div class="foot"><p class="mono">Viale · Concordium components</p><p class="mono pg"></p></div>
+<aside>Every component the hackathon lists is used in the main errand path, not as a side demo. Concordium ID: the shop owner’s Global FinReg business identity was requested in code, and web3 ID presentations prove the business name and 18+. The registry and badge are checked on every errand. Payment is x402 over HTTP in the EUDemo token with sponsored fees. The Registry MCP finds and registers shops. The check is also an A2A agent. Account signatures cover limits, quotes and price lists, and register-data seals each log.</aside>
+</section>
+<section id="mainnet" class="night">
+<div class="head"><p class="eyebrow">Path to mainnet</p><h2>Each step uses something Concordium already runs on mainnet.</h2></div>
+<div class="plan">
+<div class="item rise" style="--i:0"><h3><span style="color:#C9A15A">1 </span>Mainnet registry and identity</h3><p>Agent Registry &lt;10082,0&gt; and the mainnet Global FinReg provider. The checks don’t change.</p></div>
+<div class="item rise" style="--i:1"><h3><span style="color:#C9A15A">2 </span>A regulated euro</h3><p>A mainnet euro token. Business accounts are paid directly, so the till goes away.</p></div>
+<div class="item rise" style="--i:2"><h3><span style="color:#C9A15A">3 </span>Shops run their own agents</h3><p>Owners host their own menu, quote and buy endpoints. Viale becomes a directory.</p></div>
+<div class="item rise" style="--i:3"><h3><span style="color:#C9A15A">4 </span>Limits on chain</h3><p>A contract or protocol-level locks hold the agent’s account and enforce the signed limits.</p></div>
+<div class="item rise" style="--i:4"><h3><span style="color:#C9A15A">5 </span>18+ in the ID app</h3><p>The Verify and Access route already targets the mainnet ID app.</p></div>
+<div class="item rise" style="--i:5"><h3><span style="color:#C9A15A">6 </span>Keys by role</h3><p>Shop keys and the payment facilitator move off the errand server.</p></div>
+</div>
+<div class="foot"><p class="mono">Viale · path to mainnet</p><p class="mono pg"></p></div>
+<aside>Who uses it: agent platforms that pay other agents call the check first; businesses that want to sell to agents register with a business identity and sign their own prices; people sign limits once and code keeps the agent inside them. Mainnet is mostly configuration, then a regulated euro token, shops hosting their own agents, limits held on chain, 18+ through the ID app, and keys split by role. It pays for itself with a small fee per errand and paid checks beyond a free tier.</aside>
+</section>
+<section id="close" class="night">
+<div class="head"><p class="eyebrow">Try it</p><h2>Click “Small bouquet” and watch a real errand on testnet.</h2></div>
+<div class="links rise" style="--i:0">
+<div class="link"><p class="mono k">Live</p><p class="v"><a href="https://viale.nerom.site">viale.nerom.site</a></p></div>
+<div class="link"><p class="mono k">Code</p><p class="v"><a href="https://github.com/neromtoobad/viale">github.com/neromtoobad/viale</a></p></div>
+<div class="link"><p class="mono k">Video</p><p class="v"><a href="https://youtu.be/TklC_JnCdUc">youtu.be/TklC_JnCdUc</a></p></div>
+<div class="link"><p class="mono k">For judges</p><p class="v">JUDGES.md: every claim with its file and line</p></div>
+<div class="link"><p class="mono k">On X</p><p class="v"><a href="https://x.com/NeromStudio">@NeromStudio</a>, five posts</p></div>
+</div>
+<div class="foot"><p class="mono">Built at the event by Nerom Studio, with Claude Code</p><p class="mono pg"></p></div>
+<aside>No wallet or sign-in needed. Open the live site and click Small bouquet: you’ll see each step, the payment and the seal with explorer links. The repo’s JUDGES.md is the same walkthrough with file and line links for every claim, and npm run check:live re-checks all eighteen claims. Thank you.</aside>
+</section>
+</div>
+<div id="bar"><button id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button id="next" aria-label="Next slide">›</button><a href="/">viale.nerom.site</a></div>
+<script>
+const S=[...document.querySelectorAll('#stage > section')], stage=document.getElementById('stage'), count=document.getElementById('count');
+S.forEach((s,i)=>{ const p=s.querySelector('.pg'); if(p) p.textContent=i+1; });
+let n=0;
+function show(i){ n=Math.max(0,Math.min(S.length-1,i)); S.forEach((s,j)=>s.classList.toggle('on',j===n)); count.textContent=(n+1)+' / '+S.length; history.replaceState(null,'','#'+(n+1)); }
+function fit(){ const k=Math.min(innerWidth/1920,(innerHeight-56)/1080); stage.style.transform='translateY(-26px) scale('+k+')'; }
+document.getElementById('prev').onclick=()=>show(n-1);
+document.getElementById('next').onclick=()=>show(n+1);
+addEventListener('keydown',e=>{ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(n+1);} if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(n-1);} if(e.key==='Home')show(0); if(e.key==='End')show(S.length-1); });
+stage.addEventListener('click',e=>{ if(e.target.closest('a'))return; show(e.clientX>innerWidth/2?n+1:n-1); });
+let tx=null; addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true}); addEventListener('touchend',e=>{ if(tx===null)return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) show(n+(dx<0?1:-1)); tx=null; });
+addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1)); addEventListener('resize',fit); fit(); show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
