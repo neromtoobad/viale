@@ -6,8 +6,8 @@ Text for the "Checkpoint 2/2: Final Submissions" form on the Encode dashboard (m
 
 ## Before you press Submit Checkpoint
 
-- [ ] Demo video uploaded (YouTube, public or unlisted) and its link pasted in "Link to Demo Video"
-- [ ] README line 7 updated from "Video: not recorded yet" to the video link
+- [x] Demo video uploaded (YouTube) and its link pasted in "Link to Demo Video"
+- [x] README line 7 updated with the video link
 - [ ] "Project Description" replaced: the one there now is the Checkpoint 1 idea text, which promises things we didn't build (consent in the ID app, an animated street)
 - [ ] Project image uploaded: [x/p1-street.png](x/p1-street.png)
 - [ ] All eight component boxes ticked
@@ -90,7 +90,7 @@ Access instructions: leave empty (the repo is public).
 ## Link to Demo Video (required)
 
 ```text
-VIDEO LINK GOES HERE (not recorded yet; ≤ 3 min)
+https://youtu.be/TklC_JnCdUc
 ```
 
 ## Testnet link (required)
