@@ -620,7 +620,7 @@ async function drawLong() {
   try {
     const s = await V.getJSON('/api/stats');
     const e = s.errands;
-    const cells = [[e.total, `${e.wallet_signed} signed in a visitor’s wallet`], [eur(e.paid_eur), `${e.payments} payments · ${e.x402_http_payments} over HTTP x402`], [e.walked_away, 'errands that refused a shop'], [e.sealed, 'errand logs hashed on chain']];
+    const cells = [[e.total, `${e.wallet_signed} signed in a Concordium wallet`], [eur(e.paid_eur), `${e.payments} payments · ${e.x402_http_payments} over HTTP x402`], [e.walked_away, 'errands that refused a shop'], [e.sealed, 'errand logs hashed on chain']];
     [...$('stats').children].forEach((c, i) => { c.querySelector('b').className = ''; c.querySelector('b').textContent = cells[i][0]; c.append(h('small', {}, cells[i][1])); });
     if (s.registry) { $('censusBig').textContent = `${s.registry.business} of ${s.registry.active.toLocaleString('en')}`; $('censusBar').style.width = `${Math.max(2, (100 * s.registry.business) / Math.max(1, s.registry.active))}%`; }
     $('proof').replaceChildren(...[['check', `${e.total} errands run`], ['shield', `${e.walked_away} walk-away${e.walked_away === 1 ? '' : 's'} from a fake shop`], ['receipt', `${e.sealed} logs sealed on chain`]].map(([i, t]) => h('span', {}, V.icon(i), t)));

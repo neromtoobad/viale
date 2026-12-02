@@ -80,7 +80,7 @@ function draw() {
     const [list, s] = await Promise.all([getJSON('/api/errands'), getJSON('/api/stats')]);
     all = list.errands;
     const e = s.errands;
-    const vals = [[e.total, `${e.sealed} sealed on chain`], [eur(e.paid_eur), `${e.payments} payments · ${e.x402_http_payments} over HTTP x402`], [e.walked_away, 'refused at least one shop'], [e.wallet_signed, 'signed in a visitor’s own wallet']];
+    const vals = [[e.total, `${e.sealed} sealed on chain`], [eur(e.paid_eur), `${e.payments} payments · ${e.x402_http_payments} over HTTP x402`], [e.walked_away, 'refused at least one shop'], [e.wallet_signed, 'signed in a Concordium wallet, not the demo signer']];
     [...$('stats').children].forEach((c, i) => { c.querySelector('b').textContent = vals[i][0]; c.append(h('small', {}, vals[i][1])); });
     draw();
   } catch (err) { $('list').replaceChildren(h('tbody', {}, h('tr', {}, h('td', { class: 'empty' }, `Could not load errands: ${err.message}`)))); }
