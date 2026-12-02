@@ -16,6 +16,7 @@ import { list as errandList, record as errandRecord, stats, verifySeal, verifySi
 import { latestProof, scheduleProof } from './proof.ts';
 import { a2aRpc, agentCard } from './a2a.ts';
 import { account } from './account.ts';
+import { keepNameIndexFresh, nameIndex, nameKey } from '../registry/names.ts';
 
 export const PORT = Number(process.env.PORT ?? 3000);
 export const PUBLIC_URL = process.env.VIALE_PUBLIC_URL ?? `http://localhost:${PORT}`;
@@ -83,6 +84,13 @@ export function startServer(): Promise<http.Server> {
         return send(res, 200, verdictView(await checkAgent(parts[2])));
       }
       if (url.pathname === '/api/registry') return send(res, 200, await registry());
+      // Every Active agent whose card uses this shop name, from the index pay_shop searches before it pays.
+      if (url.pathname === '/api/namesakes') {
+        const name = (url.searchParams.get('name') ?? '').slice(0, 100);
+        if (!nameKey(name)) return send(res, 400, { error: 'add ?name=<shop name>' });
+        const { byName, ...ix } = await nameIndex();
+        return send(res, 200, { name, key: nameKey(name), token_ids: byName.get(nameKey(name)) ?? [], scope: 'every Active agent in the CIS-8004 Agent Registry <12802,0> on testnet', ...ix });
+      }
       // A2A: the same check for agents that speak A2A instead of MCP.
       if (url.pathname === '/.well-known/agent-card.json' || url.pathname === '/.well-known/agent.json') return send(res, 200, agentCard(PUBLIC_URL), { 'access-control-allow-origin': '*' });
       if (url.pathname === '/a2a') {
@@ -235,5 +243,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   setTimeout(() => registry().catch((err) => console.error('registry count failed:', err.message)), 30_000);
   // Keeps the census fresh (registry() recounts when the last count is 6 hours old) and runs the live checker.
   setInterval(() => registry().catch(() => {}), 3600_000);
+  // The registry-wide shop-name index pay_shop searches before every payment (src/registry/names.ts).
+  keepNameIndexFresh();
   if (process.env.VIALE_PROOF_RUNS !== 'off' && !PUBLIC_URL.includes('localhost')) scheduleProof(PUBLIC_URL);
 }

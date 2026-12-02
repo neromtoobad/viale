@@ -67,7 +67,7 @@ TRY IT (no wallet or sign-in needed)
 - Open https://viale.nerom.site and click "Small bouquet": a real errand on testnet, step by step, with an explorer link for the payment and the seal. The street runs one errand at a time, 6 an hour. Optional: "Connect wallet" to sign the limits yourself.
 - https://viale.nerom.site/check/1010 is another team's agent: badge valid, personal owner, so Walk away. /check/600 has a business owner: Trade.
 - https://viale.nerom.site/errands lists every errand with its receipt; "Verify this log on chain" recomputes the seal.
-- https://viale.nerom.site/proof, or "npm ci && npm run check:live" in the repo, checks 17 claims against the live site and testnet. All passed on Nov 29.
+- https://viale.nerom.site/proof, or "npm ci && npm run check:live" in the repo, checks 18 claims against the live site and testnet. All passed on Dec 2.
 - JUDGES.md in the repo is the same walkthrough with more detail; the README has a claims table with file:line for each claim.
 
 CONCORDIUM COMPONENTS

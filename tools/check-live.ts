@@ -8,7 +8,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { AccountAddress, TransactionHash, verifyMessageSignature } from '@concordium/web-sdk';
 import { client } from '../src/chain/chain.ts';
-import { agentOf } from '../src/registry/mcp.ts';
+import { agentOf, callTool } from '../src/registry/mcp.ts';
 import { verifyBusinessProof } from '../src/identity/business-proof.ts';
 import { checkWalletProof } from '../src/proof/age.ts';
 
@@ -335,6 +335,21 @@ await claim('C17', 'An 18+ proof made in the Concordium Browser Wallet verifies 
   const e = await checkWalletProof(JSON.stringify(edited), { ...want, challenge: 'ff'.repeat(32) });
   must(!e.ok, 'a proof with a swapped challenge still verifies');
   return `evidence/${f}: 18+ proved from ${r.ok ? r.account.slice(0, 6) : ''}… (${saved.proved.issuer}); swapped challenge refused`;
+});
+
+await claim('C18', "Before every payment, code searches the whole Agent Registry for other agents using the shop's name, not just the street: the live index finds the impostor under the real Bottle Shop's name, and a paid errand searched before paying", async () => {
+  const total = (await callTool<{ total: number }>('list_agents', { status: 'Active', limit: 1 })).total;
+  const ix = await json(`${SITE}/api/namesakes?name=${encodeURIComponent('The Bottle Shop')}`);
+  must(Math.abs(ix.active_agents - total) <= 10, `index covers ${ix.active_agents} Active agents, the registry has ${total}`);
+  for (const id of [IMPOSTOR, '1526']) must(ix.token_ids.includes(id), `#${id} missing from the agents named "The Bottle Shop": ${ix.token_ids}`);
+  must(Date.now() - Date.parse(ix.measured_at) < 30 * 60_000, `index is from ${ix.measured_at}`);
+  const file = 'errand-flowers-registry-namesakes-2026-12-02.json';
+  const log = steps(JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence', file), 'utf8')));
+  const s = log.findIndex((e) => e.step === 'namesakes_searched' && e.scope === 'whole registry');
+  const p = log.findIndex((e) => e.step === 'payment');
+  must(s >= 0 && p > s, `${file}: no whole-registry name search before its payment`);
+  must(log[s].active_agents >= 1000, `${file}: searched only ${log[s].active_agents} agents`);
+  return `index of ${ix.active_agents} Active agents (${ix.cards_read} cards read, from ${ix.measured_at}) names #${ix.token_ids.join(', #')} "The Bottle Shop"; ${file} searched ${log[s].active_agents} agents before paying`;
 });
 
 console.log(failed ? `\n${failed} claim(s) failed` : '\nAll claims pass');

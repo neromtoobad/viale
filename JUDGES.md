@@ -59,7 +59,7 @@ npm ci
 npm run check:live
 ```
 
-[tools/check-live.ts](tools/check-live.ts) prints PASS or FAIL for the 17 checked claims in the README. It reads the live site, Concordium's Registry MCP and a testnet node:
+[tools/check-live.ts](tools/check-live.ts) prints PASS or FAIL for the 18 checked claims in the README. It reads the live site, Concordium's Registry MCP and a testnet node:
 
 - C1: every shop is an Active agent in the registry (Viale's three, plus any opened through /open)
 - C2: every card, including opened shops' hosted cards, hashes to its on-chain metadata hash
@@ -70,7 +70,7 @@ npm run check:live
 - C7: each payment equals its signed quote, in EUDemo, to the till, with the fee sponsored
 - C8: each seal is recomputed from its log (an edited log fails)
 - C9: the impostor errand paid nothing
-- C10: the 16 payment guard tests
+- C10: the 17 payment guard tests
 - C11: check any agent (another team's, a business-owned one, the impostor, an unknown id) matches each owner's identity on chain
 - C12: the MCP endpoint lists its tools and `check_agent` gives the right verdicts
 - C13: the wallet-signed errand's mandate (from an account Viale holds no key for) verifies against the signer's keys on chain (a changed budget fails), its payments stay within the signed cap, and the live site refuses a mandate with the wrong signature, a €50 budget, or the agent's own account
@@ -78,12 +78,13 @@ npm run check:live
 - C15: each opened shop's quote carries a price list signed by the shop's registry owner (checked against the owner's keys on chain), its unpaid `/buy` answers 402, and a quote off the list is refused
 - C16: each honest shop's business-name proof, fetched from next to its card, verifies against the chain, names the operator the street shows, and fails when checked for the impostor
 - C17: an 18+ proof made in the Concordium Browser Wallet verifies against the chain; a copy with a swapped challenge does not
+- C18: the live shop-name index covers every Active agent in the registry (not just the street) and lists the impostor #1406 under "The Bottle Shop" with #1526; a paid errand in evidence/ searched the whole registry before it paid
 
 ## The five things to look at in the code
 
 1. **The shop check:** [src/errand/shop-check.ts:75-135](src/errand/shop-check.ts#L75). The business-identity test is at lines 96-101: it reads the identity provider behind each of the owner's credentials on chain.
-2. **The model never picks the amount:** `pay_shop` takes only a quote id ([src/agent/errand.ts:152](src/agent/errand.ts#L152)); the guard refuses any amount but the quoted price ([src/errand/guards.ts:55](src/errand/guards.ts#L55)); the quote's signature is checked against the owner's keys on chain ([src/errand/quote-check.ts:32](src/errand/quote-check.ts#L32) and [src/street/shop-agent.ts:105-117](src/street/shop-agent.ts#L105)).
-3. **The signed mandate:** [src/errand/mandate.ts:70-82](src/errand/mandate.ts#L70) checks the terms and the signature against the signer's account keys on chain; the errand refuses to start without it ([src/agent/errand.ts:57](src/agent/errand.ts#L57)), and the guard refuses to pay without it ([src/errand/guards.ts:27](src/errand/guards.ts#L27)).
+2. **The model never picks the amount:** `pay_shop` takes only a quote id ([src/agent/errand.ts:174](src/agent/errand.ts#L174)); the guard refuses any amount but the quoted price ([src/errand/guards.ts:62](src/errand/guards.ts#L62)); the quote's signature is checked against the owner's keys on chain ([src/errand/quote-check.ts:32](src/errand/quote-check.ts#L32) and [src/street/shop-agent.ts:105-117](src/street/shop-agent.ts#L105)).
+3. **The signed mandate:** [src/errand/mandate.ts:70-82](src/errand/mandate.ts#L70) checks the terms and the signature against the signer's account keys on chain; the errand refuses to start without it ([src/agent/errand.ts:58](src/agent/errand.ts#L58)), and the guard refuses to pay without it ([src/errand/guards.ts:31](src/errand/guards.ts#L31)).
 4. **The payment, over HTTP x402:** the shop's `/buy` answers 402 with requirements from its signed quote ([src/street/shop-agent.ts:119-164](src/street/shop-agent.ts#L119)); the agent checks them against the quote and pays with a `PAYMENT-SIGNATURE` ([src/pay/x402.ts:23-48](src/pay/x402.ts#L23)); Viale's facilitator verifies and settles over HTTP ([src/pay/facilitator.ts:38](src/pay/facilitator.ts#L38)). To see the 402 yourself, get a quote with `curl -s -X POST https://viale.nerom.site/shops/1527/quote -H 'content-type: application/json' -d '{"sku":"small-bouquet"}'`, then POST `{"quote": <that JSON>}` to `/shops/1527/buy` with `curl -i`.
 
 5. **Open a shop:** [src/street/open-shops.ts](src/street/open-shops.ts). `ownerCall` (line 86) reads each finalized registry call and checks it came from the owner and, for the card, carries exactly the bytes Viale built; `priceListProblems` (line 132) checks the price list against the owner's keys and the registry record. The wallet side is [web/open.ts:15](web/open.ts#L15).
