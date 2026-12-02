@@ -76,7 +76,7 @@ Agent Registry (CIS-8004) and the hosted Registry MCP (register, pin cards, set 
 HONEST LIMITS
 Testnet only. Viale's server holds the keys for the agent and for its own shops. The shops are paid at a till account with a personal identity, because EUDemo's allow-list doesn't take business accounts; every verdict and receipt says so. The Verify and Access route for 18+ is written, but the App Store ID app (a mainnet app) could not connect to a testnet request, so 18+ runs through the browser wallet; we told Concordium in feedback.md. Spending limits are enforced by Viale's code, not yet by a contract. The README's "Trust model" and "Not built yet" sections list all of this.
 
-ON X (@NeromStudio, a five-post thread, each post quoting the one before)
+ON X (five posts from @NeromStudio)
 1. Launch, Nov 26: https://x.com/NeromStudio/status/2126028217509138679
 2. The copycat Bottle Shop, Nov 27: https://x.com/NeromStudio/status/2126390605655822460
 3. The model never picks the amount, Nov 29: https://x.com/NeromStudio/status/2127080885417611472
