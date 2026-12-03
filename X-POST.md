@@ -92,9 +92,11 @@ Viale's agent answers all three before it pays a shop.
 → Key: that owner's key signs the price
 → Payments: only to the shop's registered wallet
 
-One wrong answer, and it pays nothing.
+One wrong answer: it pays nothing.
 
 viale.nerom.site
 ```
+
+X counts each → as 2 characters, so the last line was shortened to stay inside 280.
 
 Sources: owner identity [src/errand/shop-check.ts](src/errand/shop-check.ts), signed quote and wallet match [src/errand/quote-check.ts:21](src/errand/quote-check.ts#L21), [src/pay/x402.ts:36](src/pay/x402.ts#L36).
