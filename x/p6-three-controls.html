@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;background:#F4EDE1}
+body{font-family:'Geist',Arial,sans-serif;color:#2A1D13;padding:72px 88px;display:flex;flex-direction:column;gap:44px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:600;font-size:32px;letter-spacing:-0.5px}
+.brand img{width:48px;height:48px;border-radius:12px}
+.mono{font-family:'Geist Mono',monospace}
+.tag{font-size:20px;color:#7A5B1E;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:68px;font-weight:600;letter-spacing:-1.5px;line-height:1.05}
+h1 span{color:#7A5B1E}
+.rows{display:flex;flex-direction:column;gap:22px}
+.row{display:grid;grid-template-columns:330px 1fr 150px;align-items:center;gap:32px;background:#FBF6EC;border:2px solid #DCCDB4;border-radius:22px;padding:34px 38px}
+.q{font-size:30px;font-weight:600;line-height:1.2}
+.q small{display:block;font-family:'Geist Mono',monospace;font-size:17px;font-weight:400;color:#7A5B1E;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.a{font-size:25px;line-height:1.35;color:#5E4B3A}
+.a b{color:#2A1D13;font-weight:600}
+.acct{font-family:'Geist Mono',monospace;font-size:21px;color:#2A1D13;background:#EADFCC;border-radius:8px;padding:2px 10px}
+.ok{justify-self:end;font-size:21px;font-weight:500;background:#E4F1E8;color:#22744B;border-radius:999px;padding:8px 18px}
+.foot{display:flex;justify-content:space-between;font-size:20px;color:#5E4B3A;margin-top:auto}
+</style></head><body>
+<div class="top">
+  <div class="brand">Viale</div>
+  <div class="mono tag">Real errand · Concordium testnet · Dec 2</div>
+</div>
+<h1>One shop agent. <span>Three questions.</span></h1>
+<div class="rows">
+  <div class="row">
+    <div class="q"><small>Identity</small>Who owns it?</div>
+    <div class="a">Owner <span class="acct">4UVsGd…</span> holds a <b>business identity</b>, and proves it is <b>Viale Street Test ApS</b> (Denmark) in zero knowledge, checked on chain.</div>
+    <div class="ok">✓ Checked</div>
+  </div>
+  <div class="row">
+    <div class="q"><small>Key</small>Who signs for it?</div>
+    <div class="a">The owner's key signs the price: <b>€1.80</b> for a small bouquet. The agent checks the signature before it pays.</div>
+    <div class="ok">✓ Checked</div>
+  </div>
+  <div class="row">
+    <div class="q"><small>Payments</small>Who gets paid?</div>
+    <div class="a">The agent wallet the registry lists for the shop, <span class="acct">3HNiUG…</span>, a separate account. A quote that asks for payment anywhere else is refused.</div>
+    <div class="ok">✓ Checked</div>
+  </div>
+</div>
+<div class="foot"><span>Viale's agent checks all three before it pays, then pays exactly the signed price.</span><span class="mono">viale.nerom.site</span></div>
+</body></html>

@@ -80,3 +80,21 @@ Video (2:53): youtu.be/TklC_JnCdUc
 Built for the @encodeclub × @Concordium Trusted Agents hackathon.
 
 (994 characters, counting each link as 23, so X Premium is needed. The timeline cuts at "Show more" after about 280 characters, and the hook, the one-line pitch and the command come before the cut. Each arrow is a checked claim in tools/check-live.ts: C1, C3, C9, C7, C8, C18. The registry had 1,330 active agents on Dec 2 (/api/namesakes). The Dec 2 run passed 18 of 18 (evidence/check-live-2026-12-02.json), and /proof re-runs it every 6 hours.)
+
+## P6: quote of @Concordium's "One AI agent. Three separate controls." (Dec 3)
+
+Quotes https://x.com/Concordium/status/2128120025957740802 (not our P5). Image: x/p6-three-controls.png (from x/p6-three-controls.html, values from the live Dec 2 errand: shop #1527, owner 4UVsGd…, wallet 3HNiUG…, €1.80). 279 characters with the link at 23.
+
+```text
+Viale's agent answers all three before it pays a shop.
+
+→ Identity: the shop's owner holds a business identity on @Concordium
+→ Key: that owner's key signs the price
+→ Payments: only to the shop's registered wallet
+
+One wrong answer, and it pays nothing.
+
+viale.nerom.site
+```
+
+Sources: owner identity [src/errand/shop-check.ts](src/errand/shop-check.ts), signed quote and wallet match [src/errand/quote-check.ts:21](src/errand/quote-check.ts#L21), [src/pay/x402.ts:36](src/pay/x402.ts#L36).
