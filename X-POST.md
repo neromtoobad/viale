@@ -83,6 +83,8 @@ Built for the @encodeclub × @Concordium Trusted Agents hackathon.
 
 ## P6: quote of @Concordium's "One AI agent. Three separate controls." (Dec 3)
 
+P6 posted Dec 3: https://x.com/NeromStudio/status/2128395684898578778
+
 Quotes https://x.com/Concordium/status/2128120025957740802 (not our P5). Image: x/p6-three-controls.png (from x/p6-three-controls.html, values from the live Dec 2 errand: shop #1527, owner 4UVsGd…, wallet 3HNiUG…, €1.80). 279 characters with the link at 23.
 
 ```text
@@ -100,3 +102,100 @@ viale.nerom.site
 X counts each → as 2 characters, so the last line was shortened to stay inside 280.
 
 Sources: owner identity [src/errand/shop-check.ts](src/errand/shop-check.ts), signed quote and wallet match [src/errand/quote-check.ts:21](src/errand/quote-check.ts#L21), [src/pay/x402.ts:36](src/pay/x402.ts#L36).
+
+
+## Q1–Q7: quotes of @Concordium posts, Dec 6–9 (scheduled, WAT)
+
+Each quotes a recent @Concordium post (the user's Dec 6 ask), tags @Concordium, and carries an image from x/gen/ (build.py, values from check:live Dec 6 and evidence/). Lengths are X-weighted.
+
+### Q1 · Sun Dec 6 18:00 · 277 chars
+
+Quotes https://x.com/Concordium/status/2129514567361536112 (Concordium: building for the next billion machines). Image: x/gen/q1-owner.png
+
+```text
+When machines pay machines, someone has to check who's on the other side.
+
+Before paying a shop agent, Viale's agent checks the @Concordium Agent Registry: Active? Card matches the chain? Owned by a verified business?
+
+If not, it walks away. €0 spent.
+
+viale.nerom.site
+```
+
+### Q2 · Mon Dec 7 10:00 · 238 chars
+
+Quotes https://x.com/Concordium/status/2128810296101970399 (Concordium: 5 days left in the Trusted Agents hackathon). Image: x/gen/q6-checklive.png
+
+```text
+Viale is in for the @encodeclub × @Concordium Trusted Agents hackathon.
+
+Don't take our word for it. One command re-checks 18 of our claims against the live site and testnet. No keys needed.
+
+Today: 18 of 18 pass.
+
+github.com/neromtoobad/viale
+```
+
+### Q3 · Mon Dec 7 18:00 · 264 chars
+
+Quotes https://x.com/Concordium/status/2129206662573490308 (Concordium 6/7: the Agent Registry in numbers). Image: x/gen/q2-registry.png
+
+```text
+Those numbers are why one shop check isn't enough.
+
+Before Viale's agent pays, code searches every active agent on the @Concordium testnet registry for others using the shop's name. Today: 1,495 agents.
+
+If two different businesses claim one name, it pays neither.
+```
+
+### Q4 · Tue Dec 8 10:00 · 267 chars
+
+Quotes https://x.com/Concordium/status/2129206661470429640 (Concordium 3/7: don't just declare a key, prove it). Image: x/gen/q4-signature.png
+
+```text
+Same rule for prices.
+
+On Viale, a shop's quote is signed by its owner's @Concordium account key. Before paying, code checks that signature against the account's keys on chain.
+
+Halve the price and the signature fails. The agent pays nothing.
+
+viale.nerom.site
+```
+
+### Q5 · Tue Dec 8 18:00 · 259 chars
+
+Quotes https://x.com/Concordium/status/2129206662238011740 (Concordium 5/7: three compromises, three outcomes). Image: x/gen/q3-refusals.png
+
+```text
+One more case: the signature is valid, but the details are wrong.
+
+Viale's agent pays only the wallet the @Concordium registry lists for the shop, only the signed price, only before the quote expires. Anything else, code refuses.
+
+The model can't override it.
+```
+
+### Q6 · Wed Dec 9 10:00 · 253 chars
+
+Quotes https://x.com/Concordium/status/2128859368246616265 (Concordium poll: which part of an agent would you protect?). Image: x/gen/q5-limits.png
+
+```text
+D, plus one more: the agent's spending limits.
+
+On Viale, a person signs the limits once from their own @Concordium account. Code checks every payment against that signature.
+
+The model picks the shop. It never picks the amount.
+
+viale.nerom.site
+```
+
+### Q7 · Wed Dec 9 18:00 · 245 chars
+
+Quotes https://x.com/Concordium/status/2128463143701758185 (Concordium: Agent OS Protocol, coordination then accountability). Image: x/gen/q7-seal.png
+
+```text
+Accountability, for us, is a receipt anyone can check.
+
+Every Viale errand ends with one @Concordium transaction holding the hash of its full log. Recompute it from the log and it matches. Today, 10 of 10 sealed logs do.
+
+viale.nerom.site/proof
+```
