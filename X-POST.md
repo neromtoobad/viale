@@ -106,6 +106,8 @@ Sources: owner identity [src/errand/shop-check.ts](src/errand/shop-check.ts), si
 
 ## Q1–Q7: quotes of @Concordium posts, Dec 6–9 (scheduled, WAT)
 
+**Status: all seven SCHEDULED on X on Dec 6 (checked in x.com/compose/post/unsent/scheduled: right times, right quoted posts, image attached).** Add each live URL here once it posts.
+
 Each quotes a recent @Concordium post (the user's Dec 6 ask), tags @Concordium, and carries an image from x/gen/ (build.py, values from check:live Dec 6 and evidence/). Lengths are X-weighted.
 
 ### Q1 · Sun Dec 6 18:00 · 277 chars
