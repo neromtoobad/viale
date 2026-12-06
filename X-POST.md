@@ -110,7 +110,8 @@ Sources: owner identity [src/errand/shop-check.ts](src/errand/shop-check.ts), si
 
 Each quotes a recent @Concordium post (the user's Dec 6 ask), tags @Concordium, and carries an image from x/gen/ (build.py, values from check:live Dec 6 and evidence/). Lengths are X-weighted.
 
-### Q1 · Sun Dec 6 18:00 · 277 chars
+### Q1 · POSTED Sun Dec 6 16:20 (moved up from 18:00) · 277 chars
+https://x.com/NeromStudio/status/2129596265419997589
 
 Quotes https://x.com/Concordium/status/2129514567361536112 (Concordium: building for the next billion machines). Image: x/gen/q1-owner.png
 
