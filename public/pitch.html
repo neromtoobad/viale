@@ -23,7 +23,7 @@ html, body { margin: 0; height: 100%; background: var(--night); overflow: hidden
 #stage > section.dark { background: var(--night); color: var(--paper); }
 #stage aside { display: none; }
 body.still .in, body.still .fade, body.still .zoom { animation: none !important; }
-body.still #s5 .paid { opacity: 1; transform: none; }
+body.still #errand .paid { opacity: 1; transform: none; }
 p, h1, h2 { margin: 0; }
 .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 0.95; }
 .serif em { font-style: italic; color: var(--brassdk); }
@@ -39,8 +39,8 @@ p, h1, h2 { margin: 0; }
 @keyframes fade { from { opacity: 0; } }
 .on .zoom { animation: zoom 9000ms ease-out both; }
 @keyframes zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
-#s3 .bg { transform-origin: 50% 100%; transform: scale(1.16); }
-.on #s3 .bg, #s3.on .bg { animation: zoom3 9000ms ease-out both; }
+#copy .bg { transform-origin: 50% 100%; transform: scale(1.16); }
+.on #copy .bg, #copy.on .bg { animation: zoom3 9000ms ease-out both; }
 @keyframes zoom3 { from { transform: scale(1.26); } to { transform: scale(1.16); } }
 
 /* 1 · the number */
@@ -60,61 +60,68 @@ p, h1, h2 { margin: 0; }
 #s2 .fact span { font-size: 38px; line-height: 1.2; color: var(--ink); }
 #s2 .fact.t span { font-size: 38px; }
 
-/* 3 · two shops */
-#s3 .bg { inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
-#s3 .shade { inset: 0; background: linear-gradient(0deg, rgba(30,20,12,.96) 0%, rgba(30,20,12,.75) 32%, rgba(30,20,12,0) 62%); }
-#s3 .h { left: 150px; bottom: 210px; font-size: 170px; color: var(--paper); }
-#s3 .s { left: 156px; bottom: 120px; font-size: 46px; font-weight: 300; color: #E8DCC8; }
-#s3 .tag { font-family: var(--mono); font-size: 26px; padding: 10px 20px; border-radius: 999px; }
-#s3 .t1 { left: 300px; top: 120px; background: #E4F1E8; color: #22744B; }
-#s3 .t2 { left: 840px; top: 120px; background: #F8E4DE; color: #AE3B27; }
+/* 3 · census */
+#census .h { left: 150px; top: 120px; font-size: 118px; width: 1700px; white-space: nowrap; }
+#census .grid { left: 150px; top: 330px; display: grid; grid-template-columns: repeat(75, 14px); gap: 6px; }
+#census .grid i { width: 14px; height: 14px; border-radius: 50%; background: #DCCFB8; }
+#census .grid i.b { background: var(--ink); }
+.on #census .grid i.b { animation: pop 700ms cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(900ms + var(--k) * 30ms); }
+@keyframes pop { from { transform: scale(0); } }
+body.still #census .grid i.b { animation: none; }
+#census .legend { left: 150px; top: 860px; display: flex; gap: 90px; }
+#census .legend p { font-size: 40px; line-height: 1.2; display: flex; align-items: baseline; gap: 22px; }
+#census .legend b { font-family: var(--serif); font-weight: 400; font-size: 110px; line-height: .8; }
+#census .legend .rest b { color: #B9A88C; }
+#census .src { left: 150px; bottom: 44px; }
+
+/* 4 · two shops */
+#copy .bg { inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+#copy .shade { inset: 0; background: linear-gradient(0deg, rgba(30,20,12,.96) 0%, rgba(30,20,12,.75) 32%, rgba(30,20,12,0) 62%); }
+#copy .h { left: 150px; bottom: 270px; font-size: 170px; color: var(--paper); }
+#copy .s { left: 156px; bottom: 110px; width: 1560px; line-height: 1.25; font-size: 46px; font-weight: 300; color: #E8DCC8; }
+#copy .tag { font-family: var(--mono); font-size: 26px; padding: 10px 20px; border-radius: 999px; }
+#copy .t1 { left: 300px; top: 120px; background: #E4F1E8; color: #22744B; }
+#copy .t2 { left: 840px; top: 120px; background: #F8E4DE; color: #AE3B27; }
 
 /* 4 · owner not name */
-#s4 .h { left: 150px; top: 150px; font-size: 150px; width: 1000px; }
-#s4 .shot { right: 90px; top: 150px; width: 820px; border-radius: 22px; box-shadow: 0 40px 80px rgba(42,29,19,.25), 0 0 0 1px rgba(42,29,19,.08); transform: rotate(1.5deg); }
-#s4 .checks { left: 150px; top: 620px; display: flex; flex-direction: column; gap: 22px; }
-#s4 .checks p { font-size: 40px; display: flex; gap: 22px; align-items: baseline; }
-#s4 .checks i { font-style: normal; font-family: var(--mono); font-size: 30px; color: var(--ok); width: 36px; }
-#s4 .zero { right: 150px; bottom: 150px; font-size: 140px; color: var(--bad); text-align: right; }
-#s4 .zero small { display: block; font-family: var(--sans); font-size: 34px; color: var(--muted); letter-spacing: 0; margin-top: 12px; }
+#owner .h { left: 150px; top: 150px; font-size: 150px; width: 1000px; }
+#owner .shot { right: 90px; top: 150px; width: 820px; border-radius: 22px; box-shadow: 0 40px 80px rgba(42,29,19,.25), 0 0 0 1px rgba(42,29,19,.08); transform: rotate(1.5deg); }
+#owner .checks { left: 150px; top: 620px; display: flex; flex-direction: column; gap: 22px; }
+#owner .checks p { font-size: 40px; display: flex; gap: 22px; align-items: baseline; }
+#owner .checks i { font-style: normal; font-family: var(--mono); font-size: 30px; color: var(--ok); width: 36px; }
+#owner .zero { right: 150px; bottom: 150px; font-size: 140px; color: var(--bad); text-align: right; }
+#owner .zero small { display: block; font-family: var(--sans); font-size: 34px; color: var(--muted); letter-spacing: 0; margin-top: 12px; }
 
 /* 5 · real errand clip */
-#s5 .cap { left: 150px; top: 70px; font-size: 26px; font-family: var(--mono); color: var(--brass); display: flex; gap: 16px; align-items: center; }
-#s5 .cap .dot { width: 14px; height: 14px; border-radius: 50%; background: #D9533C; animation: blink 1.4s infinite; }
+#errand .cap { left: 150px; top: 70px; font-size: 26px; font-family: var(--mono); color: var(--brass); display: flex; gap: 16px; align-items: center; }
+#errand .cap .dot { width: 14px; height: 14px; border-radius: 50%; background: #D9533C; animation: blink 1.4s infinite; }
 @keyframes blink { 50% { opacity: .25; } }
-#s5 .frame { left: 150px; top: 130px; width: 1180px; border-radius: 20px; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,.5), 0 0 0 1px #3A2819; background: #F4F1EA; }
-#s5 .frame .bar { height: 38px; background: #2B1D12; display: flex; align-items: center; gap: 9px; padding: 0 16px; }
-#s5 .frame .bar i { width: 12px; height: 12px; border-radius: 50%; background: #574129; }
-#s5 .frame .bar span { margin-left: 18px; font-family: var(--mono); font-size: 16px; color: #A8957C; }
-#s5 video { display: block; width: 1180px; height: 664px; object-fit: cover; }
-#s5 .side { left: 1400px; top: 150px; width: 400px; display: flex; flex-direction: column; gap: 46px; }
-#s5 .side p { font-size: 34px; line-height: 1.25; color: #E8DCC8; }
-#s5 .side p b { display: block; font-family: var(--serif); font-weight: 400; font-size: 74px; line-height: 1; color: var(--paper); margin-bottom: 8px; }
-#s5 .h { left: 150px; bottom: 80px; font-size: 120px; }
-#s5 .paid { opacity: 0; transition: opacity .6s, transform .6s; transform: translateY(20px); }
-#s5.done .paid { opacity: 1; transform: none; }
-
-/* 6 · numbers */
-#s6 .n { font-size: 300px; line-height: .85; }
-#s6 .a { left: 150px; top: 190px; }
-#s6 .b { left: 1010px; top: 190px; }
-#s6 .l { font-size: 40px; line-height: 1.25; width: 720px; margin-top: 30px; color: var(--ink); }
-#s6 .rule { left: 940px; top: 200px; width: 2px; height: 520px; background: #D6C5A8; }
-#s6 .foot { left: 150px; bottom: 120px; font-size: 40px; color: var(--muted); }
-#s6 .foot b { color: var(--ink); font-weight: 500; }
+#errand .frame { left: 150px; top: 130px; width: 1180px; border-radius: 20px; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,.5), 0 0 0 1px #3A2819; background: #F4F1EA; }
+#errand .frame .bar { height: 38px; background: #2B1D12; display: flex; align-items: center; gap: 9px; padding: 0 16px; }
+#errand .frame .bar i { width: 12px; height: 12px; border-radius: 50%; background: #574129; }
+#errand .frame .bar span { margin-left: 18px; font-family: var(--mono); font-size: 16px; color: #A8957C; }
+#errand video { display: block; width: 1180px; height: 664px; object-fit: cover; }
+#errand .side { left: 1400px; top: 150px; width: 400px; display: flex; flex-direction: column; gap: 46px; }
+#errand .side p { font-size: 34px; line-height: 1.25; color: #E8DCC8; }
+#errand .side p b { display: block; font-family: var(--serif); font-weight: 400; font-size: 74px; line-height: 1; color: var(--paper); margin-bottom: 8px; }
+#errand .h { left: 150px; bottom: 80px; font-size: 120px; }
+#errand .paid { opacity: 0; transition: opacity .6s, transform .6s; transform: translateY(20px); }
+#errand.done .paid { opacity: 1; transform: none; }
 
 /* 7 · close */
-#s7 .bg { inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .35; }
-#s7 .h { left: 150px; top: 250px; font-size: 170px; width: 1350px; color: var(--paper); }
-#s7 .who { left: 156px; bottom: 120px; font-size: 38px; color: #E8DCC8; }
-#s7 .who b { font-weight: 500; color: var(--paper); }
-#s7 .qr { right: 150px; bottom: 110px; width: 230px; height: 230px; background: var(--paper); padding: 16px; border-radius: 18px; }
-#s7 .qrl { right: 150px; bottom: 60px; width: 230px; text-align: center; font-family: var(--mono); font-size: 20px; color: var(--brass); }
+#close .bg { inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .35; }
+#close .pre { left: 156px; top: 160px; font-size: 42px; white-space: nowrap; font-weight: 300; color: #E8DCC8; width: 1500px; }
+#close .pre b { font-weight: 500; color: var(--paper); }
+#close .h { left: 150px; top: 330px; font-size: 170px; width: 1350px; color: var(--paper); }
+#close .who { left: 156px; bottom: 120px; font-size: 38px; color: #E8DCC8; }
+#close .who b { font-weight: 500; color: var(--paper); }
+#close .qr { right: 150px; bottom: 110px; width: 230px; height: 230px; background: var(--paper); padding: 16px; border-radius: 18px; }
+#close .qrl { right: 150px; bottom: 60px; width: 230px; text-align: center; font-family: var(--mono); font-size: 20px; color: var(--brass); }
 
 /* page mark */
 .pg { position: absolute; right: 60px; top: 50px; font-family: var(--mono); font-size: 20px; color: #A8957C; }
 section.dark .pg { color: #6E5A46; }
-#s3 .pg { color: #E8DCC8; }
+#copy .pg { color: #E8DCC8; }
 
 #hint { position: fixed; right: 16px; bottom: 12px; font: 500 13px/1 var(--sans); color: #7d6a55; opacity: 0; transition: opacity .4s; }
 body.mv #hint { opacity: 1; }
@@ -140,15 +147,15 @@ body.presenter #pv { display: flex; }
 <!-- The 2-minute finalist pitch. Open ?presenter (or press P) for the script and timer in a second window. -->
 <div id="stage">
 
-<section id="s1" class="dark" data-t="15" data-title="$3.5 billion">
+<section id="s1" class="dark" data-t="12" data-title="$3.5 billion">
   <p class="abs big serif in">$3.5 <span>billion</span></p>
   <p class="abs sub in" style="--d:250">reported lost in 2025 to impostors: people who said they were someone they weren’t.</p>
   <p class="abs next serif in" style="--d:1400">Next, <em>our agents</em> do the buying.</p>
   <p class="abs src fade" style="--d:600">US Federal Trade Commission, Consumer Sentinel data for 2025 (published June 2026)</p>
-  <aside>Last year, Americans reported losing three and a half billion dollars to impostors: people who said they were someone they weren't. Next, our AI agents do the buying. And an agent can't see a face.</aside>
+  <aside>Last year, Americans reported losing three and a half billion dollars to impostors. Next, AI agents do our buying. And an agent can't see a face.</aside>
 </section>
 
-<section id="s2" data-t="16" data-title="I'm Dimeji">
+<section id="s2" data-t="15" data-title="I'm Dimeji">
   <img class="abs photo fade" src="/pitch/dimeji.jpg" alt="Portrait of Dimeji">
   <p class="abs hi serif in">I’m Dimeji.</p>
   <p class="abs role in" style="--d:150">Mechatronics engineer · AI-native builder · Nerom Studio</p>
@@ -160,15 +167,26 @@ body.presenter #pv { display: flex; }
   <aside>I'm Dimeji: a mechatronics engineer, an AI-native builder, and a speaker for 1TalentAfrica. I've shipped 74 projects by directing AI agents and won nine hackathons. When an agent spends my money, I need to know who it's paying.</aside>
 </section>
 
-<section id="s3" data-t="13" data-title="Two shops. One name.">
+<section id="census" data-t="15" data-title="We read every agent">
+  <p class="abs h serif in">We read every agent <em>in the registry.</em></p>
+  <div class="abs grid fade" style="--d:300" aria-label="1,800 dots, one per active agent; 30 are dark: owned by a verified business"></div>
+  <div class="abs legend">
+    <p class="in" style="--d:1500"><b>30</b>owned by a verified business</p>
+    <p class="rest in" style="--d:1800"><b>1,770</b>no business on chain. Badges still valid.</p>
+  </div>
+  <p class="abs src fade" style="--d:600">Viale’s census of the CIS-8004 Agent Registry &lt;12802,0&gt;, testnet, Dec 16 · each dot is one active agent · live at viale.nerom.site/registry</p>
+  <aside>So we read every agent in Concordium's Agent Registry. Eighteen hundred. Only thirty are owned by a verified business. For the rest, a valid badge doesn't say who stands behind the shop.</aside>
+</section>
+
+<section id="copy" data-t="14" data-title="Two shops. One name.">
   <img class="abs bg" src="/deck/two-bottle-shops.jpg" alt="Two shops both signed The Bottle Shop on Viale's street, next to Viale Flowers">
   <div class="abs shade"></div>
   <p class="abs h serif in" style="--d:200">Two shops. <em>One name.</em></p>
-  <p class="abs s in" style="--d:450">The copycat is cheaper, and its Verified by Concordium badge is valid.</p>
-  <aside>So we built a street of shops on Concordium, and planted a copycat. Same name, cheaper, and a valid Verified by Concordium badge. A badge proves the card. Not the owner.</aside>
+  <p class="abs s in" style="--d:450">A shopping agent finds sellers on its own, and anyone can register any name. This copycat is cheaper, and its badge is valid.</p>
+  <aside>An invoice names its payee. A shopping agent gets no invoice: it finds sellers on its own, and anyone can register any name. So we planted a copycat. Same name, cheaper, valid badge.</aside>
 </section>
 
-<section id="s4" data-t="18" data-title="Viale checks the owner">
+<section id="owner" data-t="15" data-title="Viale checks the owner">
   <p class="abs h serif in">Viale checks <em>the owner</em>, not the name.</p>
   <img class="abs shot in" style="--d:500" src="/pitch/walk-away.jpg" alt="Viale's live check of agent 1406: Walk away. Registered and Active, badge valid, but the owner holds only a personal identity, not a business one.">
   <div class="abs checks">
@@ -177,10 +195,10 @@ body.presenter #pv { display: flex; }
     <p class="in" style="--d:550"><i>03</i>Can it prove its legal name, in zero knowledge?</p>
   </div>
   <p class="abs zero serif in" style="--d:900">€0<small>spent on the copycat</small></p>
-  <aside>Viale checks the owner, not the name. Is the shop in the Agent Registry? Does a verified business own it? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.</aside>
+  <aside>Viale checks the owner, not the name. Registered? Owned by a verified business? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.</aside>
 </section>
 
-<section id="s5" class="dark" data-t="17" data-title="A real errand">
+<section id="errand" class="dark" data-t="17" data-title="A real errand">
   <p class="abs cap fade"><span class="dot"></span>A real errand · Concordium testnet · 4× speed</p>
   <div class="abs frame in" style="--d:100">
     <div class="bar"><i></i><i></i><i></i><span>viale.nerom.site</span></div>
@@ -192,30 +210,17 @@ body.presenter #pv { display: flex; }
     <p class="paid"><b>€1.80</b>exactly the signed price, over x402. Log sealed on chain.</p>
   </div>
   <p class="abs h serif in" style="--d:600">The model asks. <em>Code pays.</em></p>
-  <aside>Here's a real errand on testnet. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.</aside>
+  <aside>Here's a real errand. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.</aside>
 </section>
 
-<section id="s6" data-t="15" data-title="30 of 1,800 · 18 of 18">
-  <div class="abs a">
-    <p class="n serif in">30<em style="font-size:.4em"> /1,800</em></p>
-    <p class="l in" style="--d:200">agents in Concordium’s testnet registry are owned by a verified business. Today.</p>
-  </div>
-  <div class="abs rule fade" style="--d:300"></div>
-  <div class="abs b">
-    <p class="n serif in" style="--d:400">18<em style="font-size:.4em"> /18</em></p>
-    <p class="l in" style="--d:600">of our claims re-checked against testnet by one command. No keys.</p>
-  </div>
-  <p class="abs foot in" style="--d:900">Any agent can run the check before it pays: <b>/check</b> · <b>MCP</b> · <b>A2A</b></p>
-  <aside>Today, only 30 of 1,800 agents in the registry have a verified business behind them. Any agent can run our check, over MCP or A2A. And one command re-checks all eighteen of our claims.</aside>
-</section>
-
-<section id="s7" class="dark" data-t="8" data-title="No agent should pay a shop it can't check">
+<section id="close" class="dark" data-t="12" data-title="No agent should pay a shop it can't check">
   <img class="abs bg zoom" src="/deck/street-dusk.jpg" alt="">
-  <p class="abs h serif in">No agent should pay a shop it <em>can’t check.</em></p>
-  <p class="abs who in" style="--d:400"><b>Viale</b> · live on Concordium testnet · Dimeji, Nerom Studio</p>
+  <p class="abs pre in">Any agent can run the same check on all 1,800, before it pays: <b>/check · MCP · A2A</b></p>
+  <p class="abs h serif in" style="--d:300">No agent should pay a shop it <em>can’t check.</em></p>
+  <p class="abs who in" style="--d:400"><b>Viale</b> · live on testnet · 18 of 18 claims pass · Dimeji, Nerom Studio</p>
   <img class="abs qr fade" style="--d:600" src="/pitch/qr.svg" alt="QR code for viale.nerom.site">
   <p class="abs qrl fade" style="--d:700">viale.nerom.site</p>
-  <aside>Mainnet is mostly configuration. Viale: no agent should pay a shop it can't check. Thank you.</aside>
+  <aside>And it isn't only our agent. Any agent can run the same check on all eighteen hundred, over MCP or A2A, before it pays. No agent should pay a shop it can't check. Thank you.</aside>
 </section>
 
 </div>
@@ -231,6 +236,7 @@ body.presenter #pv { display: flex; }
 <div id="hint">→ next · P presenter · F full screen</div>
 
 <script>
+(function(){ const g=document.querySelector('#census .grid'); let x=20261216; const pick=new Set(); while(pick.size<30){ x=(x*1103515245+12345)%2147483648; pick.add(x%1800); } let k=0; for(let i=0;i<1800;i++){ const d=document.createElement('i'); if(pick.has(i)){ d.className='b'; d.style.setProperty('--k',k++); } g.appendChild(d); } })();
 const S=[...document.querySelectorAll('#stage > section')], stage=document.getElementById('stage');
 const presenter=new URLSearchParams(location.search).has('presenter');
 const ch='BroadcastChannel' in window ? new BroadcastChannel('viale-pitch') : null;
@@ -240,13 +246,13 @@ let n=0, t0=null;
 function show(i, from){
   n=Math.max(0,Math.min(S.length-1,i));
   S.forEach((s,j)=>s.classList.toggle('on',j===n));
-  const s5=document.getElementById('s5');
+  const s5=document.getElementById('errand');
   if(S[n]===s5 && !presenter){ s5.classList.remove('done'); clip.currentTime=0; setTimeout(()=>clip.play().catch(()=>{}),500); } else { clip.pause(); }
   if(!presenter) history.replaceState(null,'','#'+(n+1));
   if(ch && !from) ch.postMessage({n,t0});
   if(presenter) pv();
 }
-clip.addEventListener('ended',()=>document.getElementById('s5').classList.add('done'));
+clip.addEventListener('ended',()=>document.getElementById('errand').classList.add('done'));
 function fit(){ const k=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform='scale('+k+')'; }
 function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function startClock(){ if(t0===null){ t0=Date.now(); if(ch) ch.postMessage({n,t0}); } }

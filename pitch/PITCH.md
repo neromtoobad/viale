@@ -23,8 +23,8 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 
 ## The slides
 
-- Live: **https://viale.nerom.site/pitch** (7 slides, keys → / ←). Redesigned Dec 16: one idea per slide, big serif type, brown and cream only, real screens.
-- Slide 5 plays a 10-second silent clip of a real errand on testnet (4× speed, from the demo recording). It starts by itself when the slide opens; the €1.80 line appears when it ends. Keep talking over it. Clip: `public/pitch/errand-4x.mp4`.
+- Live: **https://viale.nerom.site/pitch** (7 slides, keys → / ←). Redesigned Dec 16, then reordered to lead with the registry census: one idea per slide, big serif type, brown and cream only, real screens.
+- Slide 6 plays a 10-second silent clip of a real errand on testnet (4× speed, from the demo recording). It starts by itself when the slide opens; the €1.80 line appears when it ends. Keep talking over it. Clip: `public/pitch/errand-4x.mp4`.
 - Presenter window: press **P** on the slides, or open https://viale.nerom.site/pitch?presenter. It shows the script, a 2:00 clock, and when to leave each slide. **Share only the slides tab, never the presenter window.**
 - Offline backup: `pitch/viale-pitch.pdf` (same 7 slides, the clip as its last frame). If the site or Wi-Fi fails, open it in Chrome and share that tab.
 - The full 11-slide deck stays at /deck for anyone who wants more.
@@ -40,34 +40,36 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 6. Raise your hand and post the chat line.
 7. When Fairseat (3rd) starts, click into the slides tab. When called: share, say the first line, press → to start the clock.
 
-## The script (237 words, about 1:43 at a calm pace)
+## The script (238 words, about 1:43 at a calm pace)
 
 Leave-by times are cumulative. Finishing early is fine; going over 2:00 is not.
 
-**1 · $3.5 billion (leave by 0:15)**
-Last year, Americans reported losing three and a half billion dollars to impostors: people who said they were someone they weren't. Next, our AI agents do the buying. And an agent can't see a face.
+**1 · $3.5 billion (leave by 0:12)**
+Last year, Americans reported losing three and a half billion dollars to impostors. Next, AI agents do our buying. And an agent can't see a face.
 
-**2 · I'm Dimeji (0:31)**
+**2 · I'm Dimeji (leave by 0:27)**
 I'm Dimeji: a mechatronics engineer, an AI-native builder, and a speaker for 1TalentAfrica. I've shipped 74 projects by directing AI agents and won nine hackathons. When an agent spends my money, I need to know who it's paying.
 
-**3 · Two shops. One name. (0:44)**
-So we built a street of shops on Concordium, and planted a copycat. Same name, cheaper, and a valid Verified by Concordium badge. A badge proves the card. Not the owner.
+**3 · We read every agent (leave by 0:42)**
+So we read every agent in Concordium's Agent Registry. Eighteen hundred. Only thirty are owned by a verified business. For the rest, a valid badge doesn't say who stands behind the shop.
 
-**4 · Viale checks the owner (1:02)**
-Viale checks the owner, not the name. Is the shop in the Agent Registry? Does a verified business own it? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.
+**4 · Two shops. One name. (leave by 0:56)**
+An invoice names its payee. A shopping agent gets no invoice: it finds sellers on its own, and anyone can register any name. So we planted a copycat. Same name, cheaper, valid badge.
 
-**5 · A real errand, the clip plays (1:19)**
-Here's a real errand on testnet. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.
+**5 · Viale checks the owner (leave by 1:11)**
+Viale checks the owner, not the name. Registered? Owned by a verified business? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.
 
-**6 · 30 of 1,800 · 18 of 18 (1:34)**
-Today, only 30 of 1,800 agents in the registry have a verified business behind them. Any agent can run our check, over MCP or A2A. And one command re-checks all eighteen of our claims.
+**6 · A real errand, the clip plays (leave by 1:28)**
+Here's a real errand. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.
 
-**7 · Close (1:42)**
-Mainnet is mostly configuration. Viale: no agent should pay a shop it can't check. Thank you.
+**7 · No agent should pay a shop it can't check (leave by 1:40)**
+And it isn't only our agent. Any agent can run the same check on all eighteen hundred, over MCP or A2A, before it pays. No agent should pay a shop it can't check. Thank you.
 
-If you are running long: on slide 2, drop "and a speaker for 1TalentAfrica". On slide 6, drop "over MCP or A2A". Never cut the last line.
+If you are running long: on slide 2, drop "and a speaker for 1TalentAfrica". On slide 7, drop "over MCP or A2A". Never cut the last line.
 
 If asked about the $3.5 billion: it is the FTC's reported US impostor-scam loss for 2025, all channels, not agent payments. The point is that impersonation is already the biggest scam, and agents will face it without eyes.
+
+**Why this order (Dec 16):** PayOnce pitches first with a close message ("check who is behind the account"), and Trusted Checkout last. So Viale leads with what only Viale has: the census of every registry agent (30 of 1,800 owned by a verified business), then the shopping case an invoice check doesn't cover ("a shopping agent gets no invoice: it finds sellers on its own"). Never name or knock another team. Before the finale, re-check the census number at https://viale.nerom.site/api/registry and change slide 3 if it moved.
 
 ## Numbers you may be asked (all checked Dec 16)
 
@@ -106,6 +108,12 @@ Agent platforms that pay other agents: they call /check or MCP check_agent befor
 
 **What would you build next with a grant?**
 Mainnet registry and Global FinReg, a regulated euro token, limits held on chain instead of our server, and shops hosting their own agents.
+
+**"How is this different from checking the payee on an invoice?"**
+Payee checks start from an invoice. A shopping agent has none: it finds sellers in the Agent Registry by itself, where anyone can register any name. Viale checks the agent's owner in the registry before the agent even asks a price, and any agent can run that check on all 1,800 over MCP or A2A.
+
+**"Why no smart contract of your own?"**
+The check reads Concordium's own contracts: the Agent Registry, the identity behind each owner account, and the shop owner's signature on the quote. Payment is a PLT euro over x402 with a sponsored fee, and the log seal is on chain. None of that needs a new contract, so on mainnet it is the same code pointed at the mainnet registry.
 
 ## Reply to Giles (SENT Dec 16, 13:07 UTC, reply-all in his thread)
 
