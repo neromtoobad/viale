@@ -171,10 +171,10 @@ body.presenter #pv { display: flex; }
   <p class="abs h serif in">We read every agent <em>in the registry.</em></p>
   <div class="abs grid fade" style="--d:300" aria-label="1,800 dots, one per active agent; 30 are dark: owned by a verified business"></div>
   <div class="abs legend">
-    <p class="in" style="--d:1500"><b>30</b>owned by a verified business</p>
-    <p class="rest in" style="--d:1800"><b>1,770</b>no business on chain. Badges still valid.</p>
+    <p class="in" style="--d:1500"><b id="nBiz">30</b>owned by a verified business</p>
+    <p class="rest in" style="--d:1800"><b id="nRest">1,770</b>no business on chain. Badges still valid.</p>
   </div>
-  <p class="abs src fade" style="--d:600">Viale’s census of the CIS-8004 Agent Registry &lt;12802,0&gt;, testnet, Dec 16 · each dot is one active agent · live at viale.nerom.site/registry</p>
+  <p class="abs src fade" style="--d:600">Viale’s census of the CIS-8004 Agent Registry &lt;12802,0&gt;, testnet, <span id="nWhen">Dec 16</span> · each dot is one active agent · live at viale.nerom.site/registry</p>
   <aside>So we read every agent in Concordium's Agent Registry. Eighteen hundred. Only thirty are owned by a verified business. For the rest, a valid badge doesn't say who stands behind the shop.</aside>
 </section>
 
@@ -236,7 +236,13 @@ body.presenter #pv { display: flex; }
 <div id="hint">→ next · P presenter · F full screen</div>
 
 <script>
-(function(){ const g=document.querySelector('#census .grid'); let x=20261216; const pick=new Set(); while(pick.size<30){ x=(x*1103515245+12345)%2147483648; pick.add(x%1800); } let k=0; for(let i=0;i<1800;i++){ const d=document.createElement('i'); if(pick.has(i)){ d.className='b'; d.style.setProperty('--k',k++); } g.appendChild(d); } })();
+function drawCensus(total,biz){ const g=document.querySelector('#census .grid'); g.textContent=''; let x=20261216; const pick=new Set(); while(pick.size<biz){ x=(x*1103515245+12345)%2147483648; pick.add(x%total); } let k=0; for(let i=0;i<total;i++){ const d=document.createElement('i'); if(pick.has(i)){ d.className='b'; d.style.setProperty('--k',k++); } g.appendChild(d); } }
+drawCensus(1800,30);
+// Live census: if the server's own count is live, show today's numbers; otherwise keep the Dec 16 count above.
+(function(){ const c=new AbortController(); setTimeout(()=>c.abort(),4000);
+  fetch('/api/registry',{signal:c.signal}).then(r=>r.json()).then(d=>{ if(!String(d.source||'').startsWith('live')) return; const t=d.active_agents, b=d.agents_owned_by_business_identity; if(!(t>0&&b>=0&&t<=1900)) return;
+    drawCensus(t,b); document.getElementById('nBiz').textContent=b; document.getElementById('nRest').textContent=(t-b).toLocaleString('en-US');
+    document.getElementById('nWhen').textContent=new Date(d.measured_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }).catch(()=>{}); })();
 const S=[...document.querySelectorAll('#stage > section')], stage=document.getElementById('stage');
 const presenter=new URLSearchParams(location.search).has('presenter');
 const ch='BroadcastChannel' in window ? new BroadcastChannel('viale-pitch') : null;
