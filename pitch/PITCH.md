@@ -23,7 +23,7 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 
 ## The slides
 
-- Live: **https://viale.nerom.site/pitch** (8 slides, keys → / ←). Redesigned Dec 16, reordered to lead with the registry census, then (Dec 16, evening) the intro slide lost the photo and numbers and slide 7 "Next: mainnet" was added: one idea per slide, big serif type, brown and cream only, real screens.
+- Live: **https://viale.nerom.site/pitch** (8 slides, keys → / ←). Redesigned Dec 16, reordered to lead with the registry census, then (Dec 16, evening) the intro slide lost the photo and numbers and slide 7 "Next: mainnet" was added: one idea per slide, big serif type (Fraunces, with Hanken Grotesk and IBM Plex Mono since Dec 16), brown and cream only, real screens.
 - Slide 6 plays a 10-second silent clip of a real errand on testnet (4× speed, from the demo recording). It starts by itself when the slide opens; the €1.80 line appears when it ends. Keep talking over it. Clip: `public/pitch/errand-4x.mp4`.
 - Presenter window: press **P** on the slides, or open https://viale.nerom.site/pitch?presenter. It shows the script, a 2:00 clock, and when to leave each slide. **Share only the slides tab, never the presenter window.**
 - Offline backup: `pitch/viale-pitch.pdf` (same 8 slides, the clip as its last frame). If the site or Wi-Fi fails, open it in Chrome and share that tab.
