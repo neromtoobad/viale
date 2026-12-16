@@ -149,6 +149,8 @@ Feedback for Concordium from building this: [feedback.md](feedback.md).
 
 ## Path to production
 
+Dated, step by step, with what each step depends on: [ROADMAP.md](ROADMAP.md).
+
 1. **Mainnet registry and identity.** Use the mainnet CIS-8004 registry `<10082,0>` and the mainnet Global FinReg identity provider; the checks don't change.
 2. **The check is usable today.** Any agent can call `check_agent` over MCP before it pays another agent. On mainnet the checks stay the same; the registry contract, the node, the network id and the payment token change, and today those are set in code ([src/registry/mcp.ts](src/registry/mcp.ts), [src/chain/chain.ts](src/chain/chain.ts), [src/pay/x402.ts](src/pay/x402.ts)).
 3. **Shops run their own agents.** [/open](https://viale.nerom.site/open) already lets an owner register from their own wallet and sign their own prices. Next, the owner runs the shop's endpoints on their own server and sets their own wallet; Viale becomes a directory plus the errand agent.

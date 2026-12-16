@@ -23,12 +23,12 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 
 ## The slides
 
-- Live: **https://viale.nerom.site/pitch** (7 slides, keys → / ←). Redesigned Dec 16, then reordered to lead with the registry census: one idea per slide, big serif type, brown and cream only, real screens.
+- Live: **https://viale.nerom.site/pitch** (8 slides, keys → / ←). Redesigned Dec 16, reordered to lead with the registry census, then (Dec 16, evening) the intro slide lost the photo and numbers and slide 7 "Next: mainnet" was added: one idea per slide, big serif type, brown and cream only, real screens.
 - Slide 6 plays a 10-second silent clip of a real errand on testnet (4× speed, from the demo recording). It starts by itself when the slide opens; the €1.80 line appears when it ends. Keep talking over it. Clip: `public/pitch/errand-4x.mp4`.
 - Presenter window: press **P** on the slides, or open https://viale.nerom.site/pitch?presenter. It shows the script, a 2:00 clock, and when to leave each slide. **Share only the slides tab, never the presenter window.**
-- Offline backup: `pitch/viale-pitch.pdf` (same 7 slides, the clip as its last frame). If the site or Wi-Fi fails, open it in Chrome and share that tab.
+- Offline backup: `pitch/viale-pitch.pdf` (same 8 slides, the clip as its last frame). If the site or Wi-Fi fails, open it in Chrome and share that tab.
 - The full 11-slide deck stays at /deck for anyone who wants more.
-- Sources on the slides: the $3.5 billion is the FTC's 2025 Consumer Sentinel impostor-scam total (press release, June 2026). 74 projects and nine wins are from morenikeji.nerom.site and nerom.site.
+- Sources on the slides: the $3.5 billion is the FTC's 2025 Consumer Sentinel impostor-scam total (press release, June 2026). The mainnet dates on slide 7 are targets from ROADMAP.md, not promises from Concordium.
 
 ## Setup, 15 minutes before
 
@@ -40,32 +40,35 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 6. Raise your hand and post the chat line.
 7. When Fairseat (3rd) starts, click into the slides tab. When called: share, say the first line, press → to start the clock.
 
-## The script (238 words, about 1:43 at a calm pace)
+## The script (250 words, about 1:46 at a calm pace)
 
 Leave-by times are cumulative. Finishing early is fine; going over 2:00 is not.
 
 **1 · $3.5 billion (leave by 0:12)**
 Last year, Americans reported losing three and a half billion dollars to impostors. Next, AI agents do our buying. And an agent can't see a face.
 
-**2 · I'm Dimeji (leave by 0:27)**
-I'm Dimeji: a mechatronics engineer, an AI-native builder, and a speaker for 1TalentAfrica. I've shipped 74 projects by directing AI agents and won nine hackathons. When an agent spends my money, I need to know who it's paying.
+**2 · Who I am (leave by 0:23)**
+I'm Dimeji, a mechatronics engineer and AI-native builder. I build software by directing AI agents. So when an agent spends money, I want to know who it pays.
 
-**3 · We read every agent (leave by 0:42)**
+**3 · We read every agent (leave by 0:38)**
 So we read every agent in Concordium's Agent Registry. Eighteen hundred. Only thirty are owned by a verified business. For the rest, a valid badge doesn't say who stands behind the shop.
 
-**4 · Two shops. One name. (leave by 0:56)**
+**4 · Two shops. One name. (leave by 0:52)**
 An invoice names its payee. A shopping agent gets no invoice: it finds sellers on its own, and anyone can register any name. So we planted a copycat. Same name, cheaper, valid badge.
 
-**5 · Viale checks the owner (leave by 1:11)**
+**5 · Viale checks the owner (leave by 1:07)**
 Viale checks the owner, not the name. Registered? Owned by a verified business? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.
 
-**6 · A real errand, the clip plays (leave by 1:28)**
+**6 · A real errand, the clip plays (leave by 1:24)**
 Here's a real errand. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.
 
-**7 · No agent should pay a shop it can't check (leave by 1:40)**
-And it isn't only our agent. Any agent can run the same check on all eighteen hundred, over MCP or A2A, before it pays. No agent should pay a shop it can't check. Thank you.
+**7 · Next: mainnet (leave by 1:38)**
+Next, mainnet. Concordium already runs every piece there. In January, the check goes live on the mainnet registry, free for any agent. Then real shops, a regulated euro, and spending limits held in a contract.
 
-If you are running long: on slide 2, drop "and a speaker for 1TalentAfrica". On slide 7, drop "over MCP or A2A". Never cut the last line.
+**8 · No agent should pay a shop it can't check (leave by 1:47)**
+And any agent can run the same check before it pays. No agent should pay a shop it can't check. Thank you.
+
+If you are running long: on slide 7, drop "Concordium already runs every piece there." On slide 3, drop "Eighteen hundred." Never cut the last line.
 
 If asked about the $3.5 billion: it is the FTC's reported US impostor-scam loss for 2025, all channels, not agent payments. The point is that impersonation is already the biggest scam, and agents will face it without eyes.
 
@@ -114,6 +117,12 @@ Payee checks start from an invoice. A shopping agent has none: it finds sellers 
 
 **"Why no smart contract of your own?"**
 The check reads Concordium's own contracts: the Agent Registry, the identity behind each owner account, and the shop owner's signature on the quote. Payment is a PLT euro over x402 with a sponsored fee, and the log seal is on chain. None of that needs a new contract, so on mainnet it is the same code pointed at the mainnet registry.
+
+### "What's your path to mainnet, and what's the timeline?"
+Every piece already runs on Concordium mainnet: the Agent Registry <10082,0> (it already has agents), Global FinReg business identities, protocol-level tokens, sponsored transactions. January: the check on the mainnet registry, free for any agent. February: real shops running their own agents. March: real euros, which depends on a licensed issuer's euro token. Q2: the spending limits in a contract. The plan is in ROADMAP.md and on /mainnet.
+
+### "Who pays for this?"
+Agent platforms, for checks beyond a free monthly limit. Shops, a small fee per errand. Viale pays the transaction fees, so buyers never need CCD.
 
 ## Reply to Giles (SENT Dec 16, 13:07 UTC, reply-all in his thread)
 

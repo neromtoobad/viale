@@ -51,14 +51,10 @@ p, h1, h2 { margin: 0; }
 #s1 .src { left: 160px; bottom: 70px; }
 
 /* 2 · who */
-#s2 .photo { right: 60px; bottom: 0; width: 900px; height: 900px; object-fit: cover; mix-blend-mode: multiply; filter: sepia(.18) contrast(1.02); }
-#s2 .hi { left: 150px; top: 170px; font-size: 190px; }
-#s2 .role { left: 156px; top: 400px; font-size: 36px; color: var(--muted); font-weight: 400; }
-#s2 .facts { left: 150px; top: 520px; display: flex; flex-direction: column; gap: 34px; }
-#s2 .fact { display: flex; align-items: baseline; gap: 28px; }
-#s2 .fact b { font-family: var(--serif); font-weight: 400; font-size: 120px; line-height: .8; width: 170px; color: var(--ink); }
-#s2 .fact span { font-size: 38px; line-height: 1.2; color: var(--ink); }
-#s2 .fact.t span { font-size: 38px; }
+#s2 .hi { left: 150px; top: 190px; font-size: 240px; }
+#s2 .what { left: 156px; top: 500px; width: 1450px; font-size: 60px; line-height: 1.22; font-weight: 300; }
+#s2 .what b { font-weight: 500; }
+#s2 .why { left: 150px; top: 740px; width: 1700px; font-size: 104px; line-height: 1.02; }
 
 /* 3 · census */
 #census .h { left: 150px; top: 120px; font-size: 118px; width: 1700px; white-space: nowrap; }
@@ -108,7 +104,21 @@ body.still #census .grid i.b { animation: none; }
 #errand .paid { opacity: 0; transition: opacity .6s, transform .6s; transform: translateY(20px); }
 #errand.done .paid { opacity: 1; transform: none; }
 
-/* 7 · close */
+/* 7 · next: mainnet */
+#next .h { left: 150px; top: 120px; font-size: 150px; }
+#next .lead { left: 156px; top: 300px; width: 1600px; font-size: 40px; line-height: 1.3; font-weight: 300; color: var(--muted); }
+#next .lead b { font-weight: 500; color: var(--ink); }
+#next .road { left: 150px; top: 520px; width: 1620px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+#next .road div { padding: 34px 40px 0 0; position: relative; }
+#next .road div:before { content: ''; position: absolute; left: 0; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+#next .road div.now:before { background: var(--ink); }
+#next .road time { display: block; font-family: var(--mono); font-size: 26px; color: var(--brassdk); margin-bottom: 14px; }
+#next .road b { display: block; font-family: var(--serif); font-weight: 400; font-size: 62px; line-height: 1; margin-bottom: 14px; }
+#next .road span { display: block; font-size: 31px; line-height: 1.3; color: var(--muted); }
+#next .pay { left: 156px; bottom: 90px; font-size: 32px; color: var(--ink); }
+#next .pay b { font-weight: 500; }
+
+/* 8 · close */
 #close .bg { inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .35; }
 #close .pre { left: 156px; top: 160px; font-size: 42px; white-space: nowrap; font-weight: 300; color: #E8DCC8; width: 1500px; }
 #close .pre b { font-weight: 500; color: var(--paper); }
@@ -155,16 +165,11 @@ body.presenter #pv { display: flex; }
   <aside>Last year, Americans reported losing three and a half billion dollars to impostors. Next, AI agents do our buying. And an agent can't see a face.</aside>
 </section>
 
-<section id="s2" data-t="15" data-title="I'm Dimeji">
-  <img class="abs photo fade" src="/pitch/dimeji.jpg" alt="Portrait of Dimeji">
+<section id="s2" data-t="11" data-title="Who I am">
   <p class="abs hi serif in">I’m Dimeji.</p>
-  <p class="abs role in" style="--d:150">Mechatronics engineer · AI-native builder · Nerom Studio</p>
-  <div class="abs facts">
-    <div class="fact in" style="--d:350"><b>74</b><span>projects shipped by directing AI agents</span></div>
-    <div class="fact in" style="--d:500"><b>9</b><span>hackathon wins</span></div>
-    <div class="fact t in" style="--d:650"><b>AI</b><span>Creative speaker, 1TalentAfrica</span></div>
-  </div>
-  <aside>I'm Dimeji: a mechatronics engineer, an AI-native builder, and a speaker for 1TalentAfrica. I've shipped 74 projects by directing AI agents and won nine hackathons. When an agent spends my money, I need to know who it's paying.</aside>
+  <p class="abs what in" style="--d:200">A mechatronics engineer and AI-native builder at <b>Nerom Studio</b>. I build software by directing AI agents.</p>
+  <p class="abs why serif in" style="--d:1200">So when an agent spends money,<br><em>I want to know who it pays.</em></p>
+  <aside>I'm Dimeji, a mechatronics engineer and AI-native builder. I build software by directing AI agents. So when an agent spends money, I want to know who it pays.</aside>
 </section>
 
 <section id="census" data-t="15" data-title="We read every agent">
@@ -213,14 +218,27 @@ body.presenter #pv { display: flex; }
   <aside>Here's a real errand. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.</aside>
 </section>
 
-<section id="close" class="dark" data-t="12" data-title="No agent should pay a shop it can't check">
+<section id="next" data-t="14" data-title="Next: mainnet">
+  <p class="abs h serif in">Next: <em>mainnet.</em></p>
+  <p class="abs lead in" style="--d:200">Concordium already runs every piece there: <b>the Agent Registry, business identity, protocol-level tokens, sponsored fees.</b></p>
+  <div class="abs road">
+    <div class="now in" style="--d:500"><time>January</time><b>The check</b><span>On the mainnet registry, free for any agent over MCP and A2A</span></div>
+    <div class="in" style="--d:650"><time>February</time><b>Real shops</b><span>Owners with a business identity run their own agents</span></div>
+    <div class="in" style="--d:800"><time>March</time><b>Real euros</b><span>A euro token from a licensed issuer; buyers need no CCD</span></div>
+    <div class="in" style="--d:950"><time>Q2 2027</time><b>Limits on chain</b><span>A contract holds the signed budget; not even Viale’s server can overspend</span></div>
+  </div>
+  <p class="abs pay in" style="--d:1200"><b>Who pays:</b> shops, a small fee per errand. Agent platforms, for checks beyond a free tier.</p>
+  <aside>Next, mainnet. Concordium already runs every piece there. In January, the check goes live on the mainnet registry, free for any agent. Then real shops, a regulated euro, and spending limits held in a contract.</aside>
+</section>
+
+<section id="close" class="dark" data-t="9" data-title="No agent should pay a shop it can't check">
   <img class="abs bg zoom" src="/deck/street-dusk.jpg" alt="">
   <p class="abs pre in">Any agent can run the same check on all 1,800, before it pays: <b>/check · MCP · A2A</b></p>
   <p class="abs h serif in" style="--d:300">No agent should pay a shop it <em>can’t check.</em></p>
   <p class="abs who in" style="--d:400"><b>Viale</b> · live on testnet · 18 of 18 claims pass · Dimeji, Nerom Studio</p>
   <img class="abs qr fade" style="--d:600" src="/pitch/qr.svg" alt="QR code for viale.nerom.site">
   <p class="abs qrl fade" style="--d:700">viale.nerom.site</p>
-  <aside>And it isn't only our agent. Any agent can run the same check on all eighteen hundred, over MCP or A2A, before it pays. No agent should pay a shop it can't check. Thank you.</aside>
+  <aside>And any agent can run the same check before it pays. No agent should pay a shop it can't check. Thank you.</aside>
 </section>
 
 </div>
