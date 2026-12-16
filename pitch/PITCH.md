@@ -100,7 +100,7 @@ Agent platforms that pay other agents: they call /check or MCP check_agent befor
 **What would you build next with a grant?**
 Mainnet registry and Global FinReg, a regulated euro token, limits held on chain instead of our server, and shops hosting their own agents.
 
-## Reply to Giles (draft, not sent)
+## Reply to Giles (SENT Dec 16, 13:07 UTC, reply-all in his thread)
 
 > Hi Giles,
 >
