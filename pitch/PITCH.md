@@ -23,10 +23,12 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 
 ## The slides
 
-- Live: **https://viale.nerom.site/pitch** (6 slides, keys → / ←).
+- Live: **https://viale.nerom.site/pitch** (7 slides, keys → / ←). Redesigned Dec 16: one idea per slide, big serif type, brown and cream only, real screens.
+- Slide 5 plays a 10-second silent clip of a real errand on testnet (4× speed, from the demo recording). It starts by itself when the slide opens; the €1.80 line appears when it ends. Keep talking over it. Clip: `public/pitch/errand-4x.mp4`.
 - Presenter window: press **P** on the slides, or open https://viale.nerom.site/pitch?presenter. It shows the script, a 2:00 clock, and when to leave each slide. **Share only the slides tab, never the presenter window.**
-- Offline backup: `pitch/viale-pitch.pdf` (same 6 slides). If the site or Wi-Fi fails, open it in Chrome and share that tab.
+- Offline backup: `pitch/viale-pitch.pdf` (same 7 slides, the clip as its last frame). If the site or Wi-Fi fails, open it in Chrome and share that tab.
 - The full 11-slide deck stays at /deck for anyone who wants more.
+- Sources on the slides: the $3.5 billion is the FTC's 2025 Consumer Sentinel impostor-scam total (press release, June 2026). 74 projects and nine wins are from morenikeji.nerom.site and nerom.site.
 
 ## Setup, 15 minutes before
 
@@ -38,29 +40,34 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 6. Raise your hand and post the chat line.
 7. When Fairseat (3rd) starts, click into the slides tab. When called: share, say the first line, press → to start the clock.
 
-## The script (239 words, about 1:45 at a calm pace)
+## The script (237 words, about 1:43 at a calm pace)
 
 Leave-by times are cumulative. Finishing early is fine; going over 2:00 is not.
 
-**1 · Cover (leave by 0:16)**
-Hi, I'm Dimeji from Viale. You send your AI agent to buy a small bouquet. It finds a shop and it's about to pay. Viale is the check it runs on Concordium before any money moves.
+**1 · $3.5 billion (leave by 0:15)**
+Last year, Americans reported losing three and a half billion dollars to impostors: people who said they were someone they weren't. Next, our AI agents do the buying. And an agent can't see a face.
 
-**2 · Who is your agent about to pay? (0:34)**
-A name proves nothing: anyone can register an agent called The Bottle Shop. The Verified by Concordium badge proves the card hasn't changed, not who owns it. Today, only 30 of 1,800 active testnet agents are owned by a verified business.
+**2 · I'm Dimeji (0:31)**
+I'm Dimeji: a mechatronics engineer, an AI-native builder, and a speaker for 1TalentAfrica. I've shipped 74 projects by directing AI agents and won nine hackathons. When an agent spends my money, I need to know who it's paying.
 
-**3 · The copycat (0:56)**
-So we planted a copycat on our own street: same name, cheaper, valid badge. Viale reads each owner's identity on chain. The real shop's owner holds a business identity and proves its legal name in zero knowledge. The copycat's owner is a person, so the agent walks away. Zero euros spent.
+**3 · Two shops. One name. (0:44)**
+So we built a street of shops on Concordium, and planted a copycat. Same name, cheaper, and a valid Verified by Concordium badge. A badge proves the card. Not the owner.
 
-**4 · The model asks. Code decides. (1:17)**
-The model asks, code decides. Claude finds shops through the Registry MCP, but it never picks an amount. The owner signs the price, code checks that signature on chain, pays exactly that over x402 in a euro token with sponsored fees, and seals the errand log on chain.
+**4 · Viale checks the owner (1:02)**
+Viale checks the owner, not the name. Is the shop in the Agent Registry? Does a verified business own it? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.
 
-**5 · Any agent can run it (1:33)**
-And any agent can run the same check on any of the 1,800 agents, over MCP or A2A. Don't take our word for it: one command re-checks eighteen claims against testnet. Today, eighteen of eighteen pass.
+**5 · A real errand, the clip plays (1:19)**
+Here's a real errand on testnet. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.
 
-**6 · Path to mainnet (1:44)**
-Mainnet is mostly configuration: the mainnet registry, a regulated euro, shops running their own agents. Viale: no agent should pay a shop it can't check. Thank you.
+**6 · 30 of 1,800 · 18 of 18 (1:34)**
+Today, only 30 of 1,800 agents in the registry have a verified business behind them. Any agent can run our check, over MCP or A2A. And one command re-checks all eighteen of our claims.
 
-If you are running long: on slide 4, drop "with sponsored fees". On slide 5, drop "over MCP or A2A". Never cut the last line.
+**7 · Close (1:42)**
+Mainnet is mostly configuration. Viale: no agent should pay a shop it can't check. Thank you.
+
+If you are running long: on slide 2, drop "and a speaker for 1TalentAfrica". On slide 6, drop "over MCP or A2A". Never cut the last line.
+
+If asked about the $3.5 billion: it is the FTC's reported US impostor-scam loss for 2025, all channels, not agent payments. The point is that impersonation is already the biggest scam, and agents will face it without eyes.
 
 ## Numbers you may be asked (all checked Dec 16)
 
