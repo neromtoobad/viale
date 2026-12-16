@@ -17,7 +17,7 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 - A 2-minute video is allowed if sent to Giles beforehand, but they prefer a live pitch.
 - One person presents.
 - Use **Google Chrome** (not Brave).
-- Join early. **Raise your hand** and type in the chat: `Hey - I'm Dimeji from Viale, looking forward to pitching.`
+- Join early. **Raise your hand** and type in the chat: `Hey - I'm Nerom from Viale, looking forward to pitching.`
 - When called, start immediately with the slides already open and ready to share.
 - **Reply to Giles to confirm** (draft below).
 
@@ -40,35 +40,12 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 6. Raise your hand and post the chat line.
 7. When Fairseat (3rd) starts, click into the slides tab. When called: share, say the first line, press → to start the clock.
 
-## The script (250 words, about 1:46 at a calm pace)
+## The script
 
-Leave-by times are cumulative. Finishing early is fine; going over 2:00 is not.
+**Read from [SCRIPT.md](SCRIPT.md)**: line by line, with pauses, the word to lean on in each line, when to click, what to cut if you run long, and how to practise. The presenter window (press **P**) shows the same lines. Both come from `pitch/script.json`; after editing it, run `python3 pitch/build-script.py`.
 
-**1 · $3.5 billion (leave by 0:12)**
-Last year, Americans reported losing three and a half billion dollars to impostors. Next, AI agents do our buying. And an agent can't see a face.
+Timed at a calm 140 words a minute with every pause and the clip: **1:51**. You open with "Viale makes sure your AI agent pays the real shop, not a copycat." and introduce yourself as **Nerom**.
 
-**2 · Who I am (leave by 0:23)**
-I'm Dimeji, a mechatronics engineer and AI-native builder. I build software by directing AI agents. So when an agent spends money, I want to know who it pays.
-
-**3 · We read every agent (leave by 0:38)**
-So we read every agent in Concordium's Agent Registry. Eighteen hundred. Only thirty are owned by a verified business. For the rest, a valid badge doesn't say who stands behind the shop.
-
-**4 · Two shops. One name. (leave by 0:52)**
-An invoice names its payee. A shopping agent gets no invoice: it finds sellers on its own, and anyone can register any name. So we planted a copycat. Same name, cheaper, valid badge.
-
-**5 · Viale checks the owner (leave by 1:07)**
-Viale checks the owner, not the name. Registered? Owned by a verified business? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.
-
-**6 · A real errand, the clip plays (leave by 1:24)**
-Here's a real errand. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.
-
-**7 · Next: mainnet (leave by 1:38)**
-Next, mainnet. Concordium already runs every piece there. In January, the check goes live on the mainnet registry, free for any agent. Then real shops, a regulated euro, and spending limits held in a contract.
-
-**8 · No agent should pay a shop it can't check (leave by 1:47)**
-And any agent can run the same check before it pays. No agent should pay a shop it can't check. Thank you.
-
-If you are running long: on slide 7, drop "Concordium already runs every piece there." On slide 3, drop "Eighteen hundred." Never cut the last line.
 
 If asked about the $3.5 billion: it is the FTC's reported US impostor-scam loss for 2025, all channels, not agent payments. The point is that impersonation is already the biggest scam, and agents will face it without eyes.
 

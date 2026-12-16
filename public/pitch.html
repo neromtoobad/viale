@@ -145,7 +145,9 @@ body.presenter #pv { display: flex; }
 #pv .clock { font: 600 72px/1 var(--mono); font-variant-numeric: tabular-nums; }
 #pv .clock.warn { color: #C9A15A; } #pv .clock.over { color: #E07A5F; }
 #pv .meta { font: 500 18px/1.4 var(--mono); color: #C9A15A; }
-#pv .script { font-size: 34px; line-height: 1.45; max-width: 1100px; }
+#pv .script { font-size: 34px; line-height: 1.55; max-width: 1100px; }
+#pv .script b { color: #E6C47E; font-weight: 600; }
+#pv .script i { font-style: normal; font-size: 22px; color: #8C7660; font-family: var(--mono); }
 #pv .next { font-size: 20px; color: #A8957C; }
 #pv .bar2 { height: 8px; background: #3A2819; border-radius: 4px; overflow: hidden; }
 #pv .bar2 i { display: block; height: 100%; background: #C9A15A; width: 0; }
@@ -157,22 +159,22 @@ body.presenter #pv { display: flex; }
 <!-- The 2-minute finalist pitch. Open ?presenter (or press P) for the script and timer in a second window. -->
 <div id="stage">
 
-<section id="s1" class="dark" data-t="12" data-title="$3.5 billion">
+<section id="s1" class="dark" data-t="15" data-title="$3.5 billion">
   <p class="abs big serif in">$3.5 <span>billion</span></p>
   <p class="abs sub in" style="--d:250">reported lost in 2025 to impostors: people who said they were someone they weren’t.</p>
   <p class="abs next serif in" style="--d:1400">Next, <em>our agents</em> do the buying.</p>
   <p class="abs src fade" style="--d:600">US Federal Trade Commission, Consumer Sentinel data for 2025 (published June 2026)</p>
-  <aside>Last year, Americans reported losing three and a half billion dollars to impostors. Next, AI agents do our buying. And an agent can't see a face.</aside>
+  <aside>Viale makes sure your AI agent pays <b>the real shop</b>, not a copycat.<br><i>(pause)</i><br>Last year, Americans reported losing <b>three and a half billion dollars</b> to impostors.<br>Soon, agents do our shopping.<br>And an agent… can’t see a face.</aside>
 </section>
 
-<section id="s2" data-t="11" data-title="Who I am">
-  <p class="abs hi serif in">I’m Dimeji.</p>
-  <p class="abs what in" style="--d:200">A mechatronics engineer and AI-native builder at <b>Nerom Studio</b>. I build software by directing AI agents.</p>
+<section id="s2" data-t="10" data-title="Who I am">
+  <p class="abs hi serif in">I’m Nerom.</p>
+  <p class="abs what in" style="--d:200">A mechatronics engineer and AI-native builder. I build software by <b>directing AI agents</b>.</p>
   <p class="abs why serif in" style="--d:1200">So when an agent spends money,<br><em>I want to know who it pays.</em></p>
-  <aside>I'm Dimeji, a mechatronics engineer and AI-native builder. I build software by directing AI agents. So when an agent spends money, I want to know who it pays.</aside>
+  <aside>I’m Nerom. I build software by <b>directing AI agents</b>.<br>So when my agent spends my money…<br>I want to know <b>who it’s paying</b>.</aside>
 </section>
 
-<section id="census" data-t="15" data-title="We read every agent">
+<section id="census" data-t="14" data-title="We read every agent">
   <p class="abs h serif in">We read every agent <em>in the registry.</em></p>
   <div class="abs grid fade" style="--d:300" aria-label="1,800 dots, one per active agent; 30 are dark: owned by a verified business"></div>
   <div class="abs legend">
@@ -180,18 +182,18 @@ body.presenter #pv { display: flex; }
     <p class="rest in" style="--d:1800"><b id="nRest">1,770</b>no business on chain. Badges still valid.</p>
   </div>
   <p class="abs src fade" style="--d:600">Viale’s census of the CIS-8004 Agent Registry &lt;12802,0&gt;, testnet, <span id="nWhen">Dec 16</span> · each dot is one active agent · live at viale.nerom.site/registry</p>
-  <aside>So we read every agent in Concordium's Agent Registry. Eighteen hundred. Only thirty are owned by a verified business. For the rest, a valid badge doesn't say who stands behind the shop.</aside>
+  <aside>So we read every agent in Concordium’s registry.<br><b>Eighteen hundred.</b><br>The dark dots have a verified business behind them.<br><i>(pause)</i><br><b>Thirty.</b><br>The rest? A valid badge… and nobody behind it.</aside>
 </section>
 
-<section id="copy" data-t="14" data-title="Two shops. One name.">
+<section id="copy" data-t="12" data-title="Two shops. One name.">
   <img class="abs bg" src="/deck/two-bottle-shops.jpg" alt="Two shops both signed The Bottle Shop on Viale's street, next to Viale Flowers">
   <div class="abs shade"></div>
   <p class="abs h serif in" style="--d:200">Two shops. <em>One name.</em></p>
   <p class="abs s in" style="--d:450">A shopping agent finds sellers on its own, and anyone can register any name. This copycat is cheaper, and its badge is valid.</p>
-  <aside>An invoice names its payee. A shopping agent gets no invoice: it finds sellers on its own, and anyone can register any name. So we planted a copycat. Same name, cheaper, valid badge.</aside>
+  <aside>Say your agent’s buying wine.<br>No invoice tells it who to pay, and <b>anyone can register any name</b>.<br>So we built a copycat.<br>Same name. Cheaper. <b>Valid badge.</b></aside>
 </section>
 
-<section id="owner" data-t="15" data-title="Viale checks the owner">
+<section id="owner" data-t="17" data-title="Viale checks the owner">
   <p class="abs h serif in">Viale checks <em>the owner</em>, not the name.</p>
   <img class="abs shot in" style="--d:500" src="/pitch/walk-away.jpg" alt="Viale's live check of agent 1406: Walk away. Registered and Active, badge valid, but the owner holds only a personal identity, not a business one.">
   <div class="abs checks">
@@ -200,10 +202,10 @@ body.presenter #pv { display: flex; }
     <p class="in" style="--d:550"><i>03</i>Can it prove its legal name, in zero knowledge?</p>
   </div>
   <p class="abs zero serif in" style="--d:900">€0<small>spent on the copycat</small></p>
-  <aside>Viale checks the owner, not the name. Registered? Owned by a verified business? Can that business prove its legal name in zero knowledge? The copycat's owner is a person. The agent walks away. Zero spent.</aside>
+  <aside>Viale doesn’t check the name. <b>It checks the owner.</b><br>Registered? Owned by a verified business? Able to prove its legal name, in <b>zero knowledge</b>?<br>The copycat’s owner is just… a person.<br>So the agent walks away. <b>Zero spent.</b></aside>
 </section>
 
-<section id="errand" class="dark" data-t="17" data-title="A real errand">
+<section id="errand" class="dark" data-t="16" data-title="A real errand">
   <p class="abs cap fade"><span class="dot"></span>A real errand · Concordium testnet · 4× speed</p>
   <div class="abs frame in" style="--d:100">
     <div class="bar"><i></i><i></i><i></i><span>viale.nerom.site</span></div>
@@ -215,7 +217,7 @@ body.presenter #pv { display: flex; }
     <p class="paid"><b>€1.80</b>exactly the signed price, over x402. Log sealed on chain.</p>
   </div>
   <p class="abs h serif in" style="--d:600">The model asks. <em>Code pays.</em></p>
-  <aside>Here's a real errand. Claude finds the shop and asks for a price, but never picks the amount. The owner signs the quote, code checks it on chain, pays exactly one euro eighty over x402, and seals the log.</aside>
+  <aside>Now a real errand, on testnet. <b>Watch the price.</b><br><i>(stay quiet while the clip plays, about 5 seconds)</i><br><b>One euro eighty.</b> Exactly what the shop signed.<br>Claude found the shop… but <b>code paid</b>.</aside>
 </section>
 
 <section id="next" data-t="14" data-title="Next: mainnet">
@@ -228,17 +230,17 @@ body.presenter #pv { display: flex; }
     <div class="in" style="--d:950"><time>Q2 2027</time><b>Limits on chain</b><span>A contract holds the signed budget; not even Viale’s server can overspend</span></div>
   </div>
   <p class="abs pay in" style="--d:1200"><b>Who pays:</b> shops, a small fee per errand. Agent platforms, for checks beyond a free tier.</p>
-  <aside>Next, mainnet. Concordium already runs every piece there. In January, the check goes live on the mainnet registry, free for any agent. Then real shops, a regulated euro, and spending limits held in a contract.</aside>
+  <aside>Next: <b>mainnet</b>. It’s all already live there.<br>In January, the check runs on the mainnet registry, <b>free for any agent</b>.<br>Then real shops, real euros, and spending limits in a contract.</aside>
 </section>
 
-<section id="close" class="dark" data-t="9" data-title="No agent should pay a shop it can't check">
+<section id="close" class="dark" data-t="13" data-title="No agent should pay a shop it can't check">
   <img class="abs bg zoom" src="/deck/street-dusk.jpg" alt="">
-  <p class="abs pre in">Any agent can run the same check on all 1,800, before it pays: <b>/check · MCP · A2A</b></p>
+  <p class="abs pre in"><b>30 of 1,800.</b> Any agent can run the check before it pays: <b>/check · MCP · A2A</b></p>
   <p class="abs h serif in" style="--d:300">No agent should pay a shop it <em>can’t check.</em></p>
-  <p class="abs who in" style="--d:400"><b>Viale</b> · live on testnet · 18 of 18 claims pass · Dimeji, Nerom Studio</p>
+  <p class="abs who in" style="--d:400"><b>Viale</b> · live on testnet · 18 of 18 claims pass · Nerom</p>
   <img class="abs qr fade" style="--d:600" src="/pitch/qr.svg" alt="QR code for viale.nerom.site">
   <p class="abs qrl fade" style="--d:700">viale.nerom.site</p>
-  <aside>And any agent can run the same check before it pays. No agent should pay a shop it can't check. Thank you.</aside>
+  <aside>Thirty… out of eighteen hundred.<br>Any agent can run this check <b>before it pays</b>.<br>Because no agent should pay a shop it can’t check.<br><i>(pause)</i><br>I’m Nerom. This is Viale. Thank you.</aside>
 </section>
 
 </div>
@@ -287,7 +289,7 @@ function pv(){
   const due=S.slice(0,n+1).reduce((a,x)=>a+(+x.dataset.t||0),0);
   const c=document.getElementById('pclock'); c.textContent=fmt(el)+' / 2:00'; c.className='clock'+(el>120?' over':el>105?' warn':'');
   document.getElementById('pmeta').textContent='Slide '+(n+1)+' of '+S.length+' · leave by '+fmt(due)+' · '+s.dataset.title;
-  document.getElementById('pscript').textContent=s.querySelector('aside').textContent;
+  document.getElementById('pscript').innerHTML=s.querySelector('aside').innerHTML;
   const nx=S[n+1]; document.getElementById('pnext').textContent=nx?'Next: '+nx.dataset.title:'Last slide. Stop at “Thank you”.';
   document.getElementById('pbar').style.width=Math.min(100,el/120*100)+'%';
 }
