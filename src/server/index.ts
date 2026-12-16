@@ -216,7 +216,7 @@ export function startServer(): Promise<http.Server> {
         return send(res, 404, { error: 'not found' });
       }
       // Pages (clean URLs). /shops/<id> with nothing after it is the shop's page; its APIs are below it.
-      const PAGES: Record<string, string> = { errands: 'errands', shops: 'shops', verify: 'verify', developers: 'developers', registry: 'registry', mainnet: 'mainnet', proof: 'proof', account: 'account', open: 'open', deck: 'deck' };
+      const PAGES: Record<string, string> = { errands: 'errands', shops: 'shops', verify: 'verify', developers: 'developers', registry: 'registry', mainnet: 'mainnet', proof: 'proof', account: 'account', open: 'open', deck: 'deck', pitch: 'pitch' };
       if (req.method === 'GET' && parts.length === 1 && PAGES[parts[0]]) return file(res, path.join(ROOT, `public/${PAGES[parts[0]]}.html`));
       if (req.method === 'GET' && parts.length === 2 && parts[0] === 'errands') return file(res, path.join(ROOT, 'public/errand.html'));
       if (parts[0] === 'open' && parts[1] === 'app.js') return file(res, path.join(ROOT, 'dist/open/app.js'));

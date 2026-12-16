@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viale · 2-minute pitch</title>
+<meta name="description" content="Viale: the 2-minute finalist pitch for the Encode × Concordium Trusted Agents Hackathon.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --night: #2B1D12;
+  --night2: #3A2819;
+  --nightline: #574129;
+  --ink: #2A1D13;
+  --paper: #F4EDE1;
+  --paper2: #EADFCC;
+  --card: #FBF6EC;
+  --line: #DCCDB4;
+  --brass: #C9A15A;
+  --brassdk: #7A5B1E;
+  --muted: #5E4B3A;
+  --soft: #DCCDB4;
+  --ok: #22744B;
+  --okbg: #E4F1E8;
+  --bad: #AE3B27;
+  --badbg: #F8E4DE;
+}
+
+body { font-family: 'Geist', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Geist', Arial, sans-serif;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  box-sizing: border-box;
+}
+section.night { background: var(--night); color: var(--paper); }
+section.sand { background: var(--paper2); }
+
+h1 { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -3px; margin: 0; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; letter-spacing: -1.5px; margin: 0; }
+h3 { font-size: 36px; font-weight: 600; line-height: 1.2; margin: 0; }
+p { font-size: 30px; line-height: 1.4; margin: 0; color: var(--muted); }
+.night p { color: var(--soft); }
+
+.head { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { font-family: 'Geist Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; color: var(--brassdk); }
+.night .eyebrow { color: var(--brass); }
+.lede { font-size: 40px; line-height: 1.3; color: var(--ink); }
+.night .lede { color: var(--paper); }
+.small { font-size: 26px; line-height: 1.35; }
+.mono { font-family: 'Geist Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.4; }
+.night .mono { color: var(--brass); }
+.brassline { color: var(--brassdk); }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot .mono { color: var(--muted); }
+.night .foot .mono { color: #A8957C; }
+.pg::after { content: counter(page); }
+
+/* cards */
+.row { display: flex; gap: 32px; }
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.night .card { background: var(--night2); border-color: var(--nightline); }
+.big { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -3px; color: var(--ink); }
+.night .big { color: var(--paper); }
+.night .card .big { color: var(--paper); }
+.card .num { font-family: 'Geist Mono', 'Courier New', monospace; font-size: 24px; color: var(--brassdk); }
+.night .card .num { color: var(--brass); }
+
+/* pills */
+.pill { font-size: 26px; font-weight: 500; padding: 8px 20px; border-radius: 999px; align-self: flex-start; }
+.pill.ok { background: var(--okbg); color: var(--ok); }
+.pill.bad { background: var(--badbg); color: var(--bad); }
+
+/* cover */
+.cover { justify-content: flex-end; gap: 28px; }
+.cover .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.cover .shade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(0deg, rgba(43,29,18,0.97) 0%, rgba(43,29,18,0.88) 40%, rgba(43,29,18,0) 72%); }
+.brand { display: flex; align-items: center; gap: 24px; }
+.brand img { width: 72px; height: 72px; border-radius: 18px; }
+.cover .lede { width: 1300px; }
+
+/* image panels */
+.shot { border-radius: 24px; object-fit: contain; }
+.split { display: flex; gap: 64px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+
+/* refusals list */
+.refuse { margin: 0; padding-left: 36px; font-size: 30px; line-height: 1.35; color: var(--ink); }
+.refuse li { margin-bottom: 10px; }
+
+/* steps */
+.steps { display: flex; gap: 24px; }
+.steps .card { padding: 32px; gap: 14px; }
+.steps .card p { font-size: 26px; line-height: 1.35; }
+.steps .card .mono { font-size: 24px; }
+
+/* grid tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.tiles .card { padding: 32px; gap: 12px; }
+.tiles .card p { font-size: 26px; line-height: 1.35; }
+
+/* plan grid */
+.plan { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.plan .item { display: flex; flex-direction: column; gap: 8px; }
+
+/* table */
+table { font-size: 26px; color: var(--ink); width: 1664px; }
+
+/* links */
+.links { display: flex; flex-direction: column; gap: 0; }
+.link { display: flex; gap: 48px; padding: 22px 0; border-top: 2px solid var(--nightline); align-items: baseline; }
+.link .k { width: 260px; }
+.link .v { font-size: 36px; color: var(--paper); }
+.link .v a { color: var(--paper); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.rise { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+
+html, body { margin: 0; height: 100%; background: #1E140C; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: center; }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#stage > section:not(.on) { display: none !important; }
+aside { display: none; }
+ul { margin: 0; }
+.pg::after { content: none; }
+#bar-unused { position: fixed; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; justify-content: center; gap: 16px; font: 500 15px/1 'Geist', Arial, sans-serif; color: #DCCDB4; }
+#bar button { background: #3A2819; color: #F4EDE1; border: 1px solid #574129; border-radius: 999px; width: 40px; height: 34px; font-size: 18px; cursor: pointer; }
+#bar button:hover { background: #574129; }
+#bar a { color: #C9A15A; text-decoration: none; margin-left: 8px; }
+#count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+
+
+/* pitch additions */
+.huge { font-size: 220px; font-weight: 600; line-height: 0.95; letter-spacing: -6px; }
+.night .huge { color: var(--paper); }
+.chk { display:flex; flex-direction:column; gap:0; }
+.chk .r { display:flex; gap:32px; align-items:baseline; padding:22px 0; border-top:2px solid var(--nightline); }
+.chk .r .mono { width:150px; flex:none; }
+.chk .r p { font-size:32px; color:var(--paper); }
+.zero { font-size: 44px; font-weight:600; color: var(--ok); }
+#hint { position: fixed; right: 16px; bottom: 12px; font: 500 13px/1 'Geist', Arial, sans-serif; color: #7d6a55; opacity: 0; transition: opacity .4s; }
+body.idle-no #hint { opacity: 1; }
+
+/* pitch sizing: centred, larger for screen share */
+#stage > section:not(.cover) { justify-content: center; gap: 64px; padding-bottom: 180px; }
+#stage h2 { font-size: 72px; letter-spacing: -1.5px; }
+#stage .card h3 { font-size: 40px; }
+#stage .card p { font-size: 32px; }
+#stage .lede { font-size: 44px; }
+#stage .steps .card p { font-size: 28px; }
+#stage .steps .card .mono { font-size: 24px; }
+#stage .pill { font-size: 30px; }
+#stage .plan h3 { font-size: 42px; } #stage .plan p { font-size: 32px; }
+#stage .col p { font-size: 32px; }
+#stage .cover .lede { font-size: 48px; width: 1500px; }
+#stage p.big { font-size: 150px; } #stage p.huge { font-size: 230px; } #stage p.zero { font-size: 52px; }
+/* presenter view */
+body.presenter { overflow:auto; background:#1E140C; color:#F4EDE1; font-family:'Geist',Arial,sans-serif; }
+body.presenter #stage, body.presenter #hint { display:none; }
+#pv { display:none; padding:28px 36px; gap:20px; flex-direction:column; min-height:100vh; box-sizing:border-box; }
+body.presenter #pv { display:flex; }
+#pv .top { display:flex; justify-content:space-between; align-items:baseline; }
+#pv .clock { font: 600 72px/1 'Geist Mono', monospace; font-variant-numeric: tabular-nums; }
+#pv .clock.warn { color:#C9A15A; } #pv .clock.over { color:#E07A5F; }
+#pv .meta { font: 500 18px/1.4 'Geist Mono', monospace; color:#C9A15A; }
+#pv .script { font-size: 34px; line-height: 1.45; color:#F4EDE1; max-width: 1100px; }
+#pv .next { font-size: 20px; color:#A8957C; }
+#pv .bar2 { height:8px; background:#3A2819; border-radius:4px; overflow:hidden; }
+#pv .bar2 i { display:block; height:100%; background:#C9A15A; width:0; }
+#pv .keys { font-size:16px; color:#7d6a55; margin-top:auto; }
+#pv button { background:#3A2819; color:#F4EDE1; border:1px solid #574129; border-radius:999px; padding:10px 20px; font:500 18px 'Geist',Arial; cursor:pointer; }
+</style>
+</head>
+<body>
+<!-- The 2-minute finalist pitch. Open ?presenter (or press P) for the script and timer in a second window. -->
+<div id="stage">
+
+<section id="s1" class="night cover" data-t="16">
+<img class="bg" src="/deck/street-dusk.jpg" alt="Viale’s street at dusk: a wine shop, an empty copycat shop and a flower shop on a cobbled street">
+<div class="shade"></div>
+<div class="brand rise" style="--i:0"><img src="/deck/viale-icon.png" alt="Viale logo"><p class="eyebrow">Encode × Concordium · Trusted Agents · Finalist</p></div>
+<h1 class="rise" style="--i:1">Viale</h1>
+<p class="lede rise" style="--i:2">An AI errand agent that checks every shop on Concordium before it pays.</p>
+<p class="mono rise" style="--i:3">Live on testnet · viale.nerom.site</p>
+<aside>Hi, I'm Dimeji from Viale. You send your AI agent to buy a small bouquet. It finds a shop and it's about to pay. Viale is the check it runs on Concordium before any money moves.</aside>
+</section>
+
+<section id="s2" data-t="18">
+<div class="head"><p class="eyebrow">The problem</p><h2>Who is your agent about to pay?</h2></div>
+<div class="row">
+<div class="card rise" style="--i:0"><h3>A name proves nothing</h3><p>Anyone can register an agent called “The Bottle Shop”.</p></div>
+<div class="card rise" style="--i:1"><h3>A badge proves the card</h3><p>Verified by Concordium shows the card hasn’t changed. Not who owns the agent.</p></div>
+<div class="card rise" style="--i:2"><p class="big">30</p><p>of 1,800 active agents in the testnet registry are owned by a verified business (Dec 16).</p></div>
+</div>
+<p class="lede rise" style="--i:3">For the other 1,770, nothing on chain says which business stands behind the shop.</p>
+<div class="foot"><p class="mono">Viale · the problem</p><p class="mono pg"></p></div>
+<aside>A name proves nothing: anyone can register an agent called The Bottle Shop. The Verified by Concordium badge proves the card hasn't changed, not who owns it. Today, only 30 of 1,800 active testnet agents are owned by a verified business.</aside>
+</section>
+
+<section id="s3" class="sand" data-t="22">
+<div class="head"><p class="eyebrow">The copycat</p><h2>Same name. Cheaper. Valid badge.</h2></div>
+<div class="split">
+<img class="shot rise" style="--i:0; width:1000px; height:380px" src="/deck/two-bottle-shops.jpg" alt="Two shops both signed The Bottle Shop: #1526 with a business identity, and the copycat #1406 with a personal identity">
+<div class="col" style="width:600px">
+<p class="pill ok rise" style="--i:1">#1526 · Business ID · Trade</p>
+<p class="rise" style="--i:1">Proves its legal name in zero knowledge.</p>
+<p class="pill bad rise" style="--i:2">#1406 · Personal ID · Walk away</p>
+<p class="zero rise" style="--i:3">€0 spent</p>
+</div>
+</div>
+<h3 class="rise" style="--i:4">Anyone can copy a name. Nobody can copy a verified business identity.</h3>
+<div class="foot"><p class="mono">Viale · the copycat</p><p class="mono pg"></p></div>
+<aside>So we planted a copycat on our own street: same name, cheaper, valid badge. Viale reads each owner's identity on chain. The real shop's owner holds a business identity and proves its legal name in zero knowledge. The copycat's owner is a person, so the agent walks away. Zero euros spent.</aside>
+</section>
+
+<section id="s4" class="night" data-t="21">
+<div class="head"><p class="eyebrow">How an errand works</p><h2>The model asks. Code decides.</h2></div>
+<div class="steps">
+<div class="card rise" style="--i:0"><p class="num">01</p><h3>Find</h3><p>Shops in the Agent Registry.</p><p class="mono">Registry MCP</p></div>
+<div class="card rise" style="--i:1"><p class="num">02</p><h3>Check</h3><p>Badge, business owner, ZK legal name, namesakes.</p><p class="mono">Concordium ID</p></div>
+<div class="card rise" style="--i:2"><p class="num">03</p><h3>Quote</h3><p>The owner signs the price. Checked on chain.</p><p class="mono">Account keys</p></div>
+<div class="card rise" style="--i:3"><p class="num">04</p><h3>Pay</h3><p>Exactly that price, in test euros.</p><p class="mono">x402 · PLT · sponsored</p></div>
+<div class="card rise" style="--i:4"><p class="num">05</p><h3>Seal</h3><p>The hash of the errand log, on chain.</p><p class="mono">register-data</p></div>
+</div>
+<p class="lede rise" style="--i:5">The model never picks an amount. A person signs the limits once; code enforces them.</p>
+<div class="foot"><p class="mono">Viale · an errand</p><p class="mono pg"></p></div>
+<aside>The model asks, code decides. Claude finds shops through the Registry MCP, but it never picks an amount. The owner signs the price, code checks that signature on chain, pays exactly that over x402 in a euro token with sponsored fees, and seals the errand log on chain.</aside>
+</section>
+
+<section id="s5" class="night" data-t="16">
+<div class="head"><p class="eyebrow">Not just our street</p><h2>Any agent can run it. Anyone can check us.</h2></div>
+<div class="split" style="align-items:flex-start; gap:96px">
+<div class="col rise" style="--i:0; width:560px">
+<p class="huge">18/18</p>
+<p>claims re-checked against testnet by one command. No keys, no wallet.</p>
+<p class="mono">npm run check:live</p>
+</div>
+<div class="chk rise" style="--i:1; width:1000px">
+<div class="r"><p class="mono">/check</p><p>Any of the 1,800 registry agents, in the browser</p></div>
+<div class="r"><p class="mono">/mcp</p><p>Other agents call check_agent before they pay</p></div>
+<div class="r"><p class="mono">/a2a</p><p>The check is an A2A agent too</p></div>
+<div class="r"><p class="mono">/open</p><p>A business opens its own shop from its own wallet</p></div>
+</div>
+</div>
+<div class="foot"><p class="mono">Viale · open check + proof</p><p class="mono pg"></p></div>
+<aside>And any agent can run the same check on any of the 1,800 agents, over MCP or A2A. Don't take our word for it: one command re-checks eighteen claims against testnet. Today, eighteen of eighteen pass.</aside>
+</section>
+
+<section id="s6" class="night" data-t="11">
+<div class="head"><p class="eyebrow">Path to mainnet</p><h2>No agent should pay a shop it can’t check.</h2></div>
+<div class="plan">
+<div class="item rise" style="--i:0"><h3><span style="color:#C9A15A">1 </span>Mainnet registry + Global FinReg</h3><p>The checks don’t change. Configuration.</p></div>
+<div class="item rise" style="--i:1"><h3><span style="color:#C9A15A">2 </span>A regulated euro token</h3><p>Shops paid straight to their business accounts.</p></div>
+<div class="item rise" style="--i:2"><h3><span style="color:#C9A15A">3 </span>Shops run their own agents</h3><p>Viale becomes the check, and a directory.</p></div>
+<div class="item rise" style="--i:3"><h3><span style="color:#C9A15A">4 </span>Limits held on chain</h3><p>The signed limits enforced by the chain, not our server.</p></div>
+</div>
+<div class="foot"><p class="mono">viale.nerom.site · github.com/neromtoobad/viale</p><p class="mono">Thank you</p></div>
+<aside>Mainnet is mostly configuration: the mainnet registry, a regulated euro, shops running their own agents. Viale: no agent should pay a shop it can't check. Thank you.</aside>
+</section>
+
+</div>
+
+<div id="pv">
+<div class="top"><div id="pclock" class="clock">0:00 / 2:00</div><div><button onclick="prev()">‹ Back</button> <button onclick="next()">Next ›</button> <button onclick="resetClock()">Reset clock</button></div></div>
+<div class="bar2"><i id="pbar"></i></div>
+<div id="pmeta" class="meta"></div>
+<div id="pscript" class="script"></div>
+<div id="pnext" class="next"></div>
+<div class="keys">Share only the slides tab, never this window. → / space: next (starts the clock) · ← back · R reset clock · F full screen (slides tab). Target total 120 s.</div>
+</div>
+
+<div id="hint">→ next · P presenter · F full screen</div>
+
+<script>
+const S=[...document.querySelectorAll('#stage > section')], stage=document.getElementById('stage');
+const presenter = new URLSearchParams(location.search).has('presenter');
+const ch = 'BroadcastChannel' in window ? new BroadcastChannel('viale-pitch') : null;
+S.forEach((s,i)=>{ const p=s.querySelector('.pg'); if(p) p.textContent=(i+1)+' / '+S.length; });
+let n=0, t0=null, tick=null;
+const total = S.reduce((a,s)=>a+(+s.dataset.t||0),0);
+function show(i, from){ n=Math.max(0,Math.min(S.length-1,i)); S.forEach((s,j)=>s.classList.toggle('on',j===n)); if(!presenter) history.replaceState(null,'','#'+(n+1)); if(ch && !from) ch.postMessage({n, t0}); if(presenter) pv(); }
+function fit(){ const k=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform='scale('+k+')'; }
+function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function startClock(){ if(t0===null){ t0=Date.now(); if(ch) ch.postMessage({n,t0}); } }
+function resetClock(){ t0=null; if(ch) ch.postMessage({n,t0:null,reset:true}); pv(); }
+function pv(){
+  if(!presenter) return;
+  const s=S[n], el=t0? (Date.now()-t0)/1000 : 0;
+  const due=S.slice(0,n+1).reduce((a,x)=>a+(+x.dataset.t||0),0);
+  document.getElementById('pclock').textContent=fmt(el)+' / 2:00';
+  document.getElementById('pclock').className='clock'+(el>120?' over':el>105?' warn':'');
+  document.getElementById('pmeta').textContent='Slide '+(n+1)+' of '+S.length+' · aim to leave this slide by '+fmt(due)+' · '+s.querySelector('h1,h2').textContent;
+  document.getElementById('pscript').textContent=s.querySelector('aside').textContent;
+  const nx=S[n+1]; document.getElementById('pnext').textContent= nx ? 'Next: '+nx.querySelector('h1,h2').textContent : 'Last slide. Stop at “Thank you”.';
+  document.getElementById('pbar').style.width=Math.min(100,el/120*100)+'%';
+}
+if(ch) ch.onmessage=e=>{ if(e.data.reset) t0=null; else if(e.data.t0) t0=e.data.t0; show(e.data.n,true); };
+function next(){ startClock(); show(n+1); } function prev(){ show(n-1); }
+addEventListener('keydown',e=>{ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();} if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();} if(e.key==='Home')show(0); if(e.key==='End')show(S.length-1); if(e.key==='p'||e.key==='P') window.open(location.pathname+'?presenter','viale-presenter','width=1200,height=760'); if(e.key==='r'||e.key==='R') resetClock(); if(e.key==='f'||e.key==='F'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); } });
+stage.addEventListener('click',e=>{ if(e.target.closest('a'))return; e.clientX>innerWidth/2?next():prev(); });
+if(presenter){ document.body.classList.add('presenter'); document.title='Viale · presenter'; setInterval(pv,250); }
+addEventListener('resize',fit); fit(); show((parseInt(location.hash.slice(1))||1)-1);
+let idle; const hint=()=>{ document.body.classList.add('idle-no'); clearTimeout(idle); idle=setTimeout(()=>document.body.classList.remove('idle-no'),1500); }; addEventListener('mousemove',hint);
+</script>
+
+</body>
+</html>
