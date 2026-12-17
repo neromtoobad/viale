@@ -1,9 +1,11 @@
 ## If you're running long
 
 Cut these, in this order. Never cut the first or the last slide.
-1. Slide 7: drop "The eighteen-plus check for the wine is already built." (it's on the slide)
-2. Slide 3: drop "And people can at least see a face. An agent can't."
+1. Slide 1: drop "And you'd ask me, how do I know?" and just say "I know, because I made it."
+2. Slide 3: drop "And people can at least see a face. An agent can't see any face."
 3. Slide 6: drop "and it's on chain."
+
+Your second practice run (Dec 17) had these words and finished inside 2:00, so you likely won't need them.
 
 Owner reputation is on slide 7 but not in the script: leave it for questions.
 

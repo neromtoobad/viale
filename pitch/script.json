@@ -7,18 +7,18 @@
   "lines": [
    "Let’s say your AI agent is buying you a bottle of wine.",
    "It finds two shops, both called The Bottle Shop. Same name, valid badge, and one is cheaper.",
-   "Thing is, the cheap one is fake.",
-   "I know, because **I made it**."
+   "The thing is, the cheap one is fake.",
+   "And you’d ask me, how do I know? Because **I made it**, for this very experiment."
   ]
  },
  {
   "id": "s2",
   "t": 8,
   "title": "I'm Nerom. This is Viale.",
-  "note": "Plain and steady. This is the sentence you want the judges to remember.",
+  "note": "Say 'Viale' slowly both times. It's a new word for them.",
   "lines": [
-   "I’m Nerom, and this is Viale.",
-   "Viale makes sure your agent pays **the real shop**, not my fake one."
+   "Hey guys, I’m Nerom, and this is Viale.",
+   "Viale makes sure your agent pays **the real shop**, not the fake one I just created."
   ]
  },
  {
@@ -28,31 +28,32 @@
   "note": "Slow down on the number.",
   "lines": [
    "Impostors are already a big problem. Last year they cost Americans **three and a half billion dollars**.",
-   "And people can at least see a face. An agent can’t."
+   "And people can at least see a face. An agent can’t see any face."
   ]
  },
  {
   "id": "census",
   "t": 14,
   "title": "We read every agent",
-  "note": "Ask the question, wait a second, then say 'Thirty'.",
+  "note": "Ask the question, take a full beat, then say 'Thirty'.",
   "lines": [
-   "So we went through every agent in Concordium’s registry. About eighteen hundred.",
+   "And for that very reason, we went through every agent in Concordium’s registry. About eighteen hundred.",
    "How many have a verified business behind them?",
    "(pause)",
-   "**Thirty.**",
-   "The rest have a valid badge, and nobody behind it."
+   "Just **thirty.**",
+   "The rest have a valid badge, but nobody behind it."
   ]
  },
  {
   "id": "owner",
-  "t": 16,
+  "t": 20,
   "title": "The owner check",
-  "note": "This is how it works. Take your time on the three questions.",
+  "note": "This is how it works. The 18+ line is live today, so say it as a fact.",
   "lines": [
-   "So Viale doesn’t look at the name. It checks **who owns the agent**.",
+   "So Viale doesn’t just look at the name. It checks **who owns the agent**.",
    "Is it registered? Is the owner a verified business? And can it prove its legal name, in zero knowledge?",
-   "My fake shop is owned by a regular person, so the agent walks away."
+   "And because it’s wine, it also checks that you’re eighteen plus, in zero knowledge. That part’s already built.",
+   "My fake shop is owned by a regular person, so the agent just walks away."
   ]
  },
  {
@@ -69,13 +70,12 @@
  },
  {
   "id": "next",
-  "t": 15,
+  "t": 11,
   "title": "Next: mainnet, then more",
-  "note": "Plans, said simply. The 18+ line is already built, so say it as a fact.",
+  "note": "Plans, said simply.",
   "lines": [
-   "Next is **mainnet**. In January, the check goes live there, free for any agent.",
-   "The eighteen-plus check for the wine is already built.",
-   "After that, a copycat alarm for shops, and a check any agent can add in one line."
+   "So what’s next? Obviously, **mainnet**. In January, the check goes live there, free for any agent.",
+   "And after that, a copycat alarm for shops, and a check any agent can add in one line."
   ]
  },
  {

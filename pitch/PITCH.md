@@ -44,7 +44,7 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 
 **Read from [SCRIPT.md](SCRIPT.md)**: line by line, with pauses, the word to lean on in each line, when to click, what to cut if you run long, and how to practise. The presenter window (press **P**) shows the same lines. Both come from `pitch/script.json`; after editing it, run `python3 pitch/build-script.py`.
 
-Timed with every pause and the clip: **1:47** at a normal speaking pace, 1:58 read slowly. Written in plain spoken English: you open on the two Bottle Shops ("I know, because I made it"), say who you are and Viale's one sentence, and close back on the bottle of wine. If a practice run goes past 1:55, use the cuts in SCRIPT.md.
+Written from how you actually said it in practice (Dec 17), and your second run finished inside 2:00. You open on the two Bottle Shops ("Because I made it, for this very experiment"), say who you are and Viale's one sentence, and close back on the bottle of wine. If a practice run goes past 1:55, use the cuts in SCRIPT.md.
 
 
 If asked about the $3.5 billion: it is the FTC's reported US impostor-scam loss for 2025, all channels, not agent payments. The point is that impersonation is already the biggest scam, and agents will face it without eyes.
