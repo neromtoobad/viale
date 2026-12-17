@@ -1,9 +1,9 @@
 ## If you're running long
 
 Cut these, in this order. Never cut the first or the last slide.
-1. Slide 5: drop "Know-your-business, before money moves."
-2. Slide 6: drop "logged on chain. You can check it."
-3. Slide 7: drop "and one line any agent adds before it pays."
+1. Slide 7: drop "The eighteen-plus check for the wine is already built." (it's on the slide)
+2. Slide 3: drop "And people can at least see a face. An agent can't."
+3. Slide 6: drop "and it's on chain."
 
 Owner reputation is on slide 7 but not in the script: leave it for questions.
 
@@ -25,11 +25,10 @@ Add one line at the end of slide 7, before you click:
 - **The twist is the hook: the fake shop is yours.** You really did plant copycat #1406 in the registry, so it's true, a little funny, and it shows you attacked your own product before anyone else could.
 - **Product in the first ten seconds, in one sentence.** The tightest pitch at an Encode finale opened with the name and a single sentence of what it does, then got straight to it (Echo Markets, BOS hackathon finale). YC says the same: judges should be able to repeat it to each other.
 - **You introduce yourself after the hook, not before.** Roughly a third of YC W26 pitches opened "Hi, I'm…, we do…", which one analysis of all 154 called "safe, polite… not memorable" ([analysis](https://burak-buyukdemir.kit.com/posts/yc-winter-2026-demo-day)).
-- **One joke, and it's about the copycat, not about you.** "It got zero euros." Stanford research on Shark Tank pitches found humor helped only when it made the founder look capable; self-deprecating jokes did nothing ([Stanford GSB](https://www.gsb.stanford.edu/exec-ed/difference/its-no-joke-how-right-kind-humor-can-help-your-pitch-land)).
-- **The mechanism has one simple name: "the owner check."** An Encode judge praised a finalist's "I'm still here button" as "a very simple and a very effective design". Simple names get repeated.
-- **Said in the panel's words.** "Know-your-business, before money moves" is how fintech people already describe it.
-- **Proof the judges can check.** "Logged on chain. You can check it." The highest praise from ETHGlobal hosts was "I checked, verified."
+- **The one light moment is about the copycat, not about you.** "I know, because I made it." Stanford research on Shark Tank pitches found humor helped only when it made the founder look capable; self-deprecating jokes did nothing ([Stanford GSB](https://www.gsb.stanford.edu/exec-ed/difference/its-no-joke-how-right-kind-humor-can-help-your-pitch-land)).
+- **The mechanism is one simple idea: it checks who owns the agent.** An Encode judge praised a finalist's "I'm still here button" as "a very simple and a very effective design". Simple names get repeated.
+- **Proof the judges can check.** "Exactly what the shop signed, and it's on chain." The highest praise from ETHGlobal hosts was "I checked, verified."
 - **A question before the big number, then a beat.** "How many have a verified business behind them?" (pause) "Thirty." The room answers it in their heads first.
 - **You go quiet over the clip.** Tell them what to watch ("Watch the price"), then let it play: Hans Rosling's trick ([Rosling's method](https://chezvoila.com/blog/rosling2/)).
-- **The close calls back to the opening.** "So, back to that wine." Vurb won Disrupt NY with a close that returned to its opening question; Glīd won Battlefield 2025 by repeating one line at the start and the end.
+- **The close calls back to the opening.** "So, back to that bottle of wine." Vurb won Disrupt NY with a close that returned to its opening question; Glīd won Battlefield 2025 by repeating one line at the start and the end.
 - **Only the first and last slides are memorised word for word.** For the middle, know the beats. Memorising everything makes you sound flat ([Kate Bennis](https://katebennisstudio.substack.com/p/memorizing-vs-knowing-a-talk-when-how-and-what-to-memorize)).

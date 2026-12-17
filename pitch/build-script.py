@@ -20,11 +20,11 @@ fmt = lambda x: f'{x//60}:{x%60:02d}'
 out = [f'# Viale: the pitch, line by line\n',
  f'{total} spoken words, planned for {fmt(secs)} with the pauses. The hard limit is 2:00.\n',
  'How to read it:',
- '- One line is one breath. Finish the line, breathe, then start the next one.',
- '- **Bold** is the word you lean on. Say it a little slower, not louder.',
- '- `…` is a short beat. *(pause)* is a full beat: stop, look at the camera, count one.',
- '- **→ click** means move to the next slide as you finish that line.',
- '- Learn the whole first slide and the whole last slide word for word. For everything in between, know the beats and say them in your own words if a line slips. That keeps it sounding like you talking, not reading.\n',
+ '- Each line is one breath. Say it, breathe, say the next.',
+ '- **Bold** is the one word per slide to lean on. A little slower, not louder.',
+ '- *(pause)* means stop for a second and look at the camera.',
+ '- **→ click** means go to the next slide as you finish the line.',
+ '- These are suggestions, not lines to recite. Learn the first slide and the last slide; for the rest, know the point of each slide and say it your way.\n',
  '---\n']
 cum = 0
 for i, s in enumerate(S, 1):
