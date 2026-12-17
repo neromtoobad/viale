@@ -1,7 +1,7 @@
 ## If you're running long
 
 Cut these, in this order. Never cut the first or the last slide.
-1. Slide 7: drop "Every piece we need already runs there."
+1. Slide 7: drop "Then we build on it:"
 2. Slide 5: drop "Know-your-business, before money moves."
 3. Slide 6: drop "logged on chain. You can check it."
 

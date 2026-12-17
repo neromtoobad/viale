@@ -106,17 +106,21 @@ body.still #census .grid i.b { animation: none; }
 #errand.done .paid { opacity: 1; transform: none; }
 
 /* 7 · next: mainnet */
-#next .h { left: 150px; top: 120px; font-size: 150px; }
-#next .lead { left: 156px; top: 300px; width: 1600px; font-size: 40px; line-height: 1.3; font-weight: 300; color: var(--muted); }
-#next .lead b { font-weight: 500; color: var(--ink); }
-#next .road { left: 150px; top: 520px; width: 1620px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
-#next .road div { padding: 34px 40px 0 0; position: relative; }
+#next .h { left: 150px; top: 90px; font-size: 128px; }
+#next .road { left: 150px; top: 300px; width: 1620px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+#next .road div { padding: 30px 40px 0 0; position: relative; }
 #next .road div:before { content: ''; position: absolute; left: 0; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
 #next .road div.now:before { background: var(--ink); }
-#next .road time { display: block; font-family: var(--mono); font-size: 26px; color: var(--brassdk); margin-bottom: 14px; }
-#next .road b { display: block; font-family: var(--serif); font-weight: 400; font-size: 54px; white-space: nowrap; line-height: 1; margin-bottom: 14px; }
-#next .road span { display: block; font-size: 31px; line-height: 1.3; color: var(--muted); }
-#next .pay { left: 156px; bottom: 90px; font-size: 32px; color: var(--ink); }
+#next .road time { display: block; font-family: var(--mono); font-size: 24px; color: var(--brassdk); margin-bottom: 12px; }
+#next .road b { display: block; font-family: var(--serif); font-weight: 400; font-size: 46px; white-space: nowrap; line-height: 1; margin-bottom: 12px; }
+#next .road span { display: block; font-size: 27px; line-height: 1.3; color: var(--muted); }
+#next .fh { left: 150px; top: 620px; font-size: 56px; }
+#next .fh, #next .feat b { font-variation-settings: "SOFT" 50; }
+#next .feat { left: 150px; top: 720px; width: 1620px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+#next .feat div { border-left: 3px solid var(--brass); padding-left: 26px; }
+#next .feat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.05; margin-bottom: 12px; color: var(--ink); }
+#next .feat span { display: block; font-size: 29px; line-height: 1.3; color: var(--muted); }
+#next .pay { left: 156px; bottom: 64px; font-size: 30px; color: var(--ink); }
 #next .pay b { font-weight: 500; }
 
 /* 8 · close */
@@ -221,17 +225,22 @@ body.presenter #pv { display: flex; }
   <aside>Now the real shop, on testnet. <b>Watch the price.</b><br><i>(stay quiet while the clip plays, about 5 seconds)</i><br><b>One euro eighty.</b> Exactly what the shop signed, logged on chain. <b>You can check it.</b><br>Claude picks the shop. <b>Code pays.</b></aside>
 </section>
 
-<section id="next" data-t="13" data-title="Next: mainnet">
+<section id="next" data-t="15" data-title="Next: mainnet, then more">
   <p class="abs h serif in">Next: <em>mainnet.</em></p>
-  <p class="abs lead in" style="--d:200">Concordium already runs every piece there: <b>the Agent Registry, business identity, protocol-level tokens, sponsored fees.</b></p>
   <div class="abs road">
-    <div class="now in" style="--d:500"><time>January</time><b>The check</b><span>On the mainnet registry, free for any agent over MCP and A2A</span></div>
-    <div class="in" style="--d:650"><time>February</time><b>Real shops</b><span>Owners with a business identity run their own agents</span></div>
-    <div class="in" style="--d:800"><time>March</time><b>Real euros</b><span>A euro token from a licensed issuer; buyers need no CCD</span></div>
-    <div class="in" style="--d:950"><time>Q2 2027</time><b>Limits on chain</b><span>A contract holds the signed budget; not even Viale’s server can overspend</span></div>
+    <div class="now in" style="--d:300"><time>January</time><b>The check</b><span>On the mainnet registry, free for any agent over MCP and A2A</span></div>
+    <div class="in" style="--d:420"><time>February</time><b>Real shops</b><span>Owners with a business identity run their own agents</span></div>
+    <div class="in" style="--d:540"><time>March</time><b>Real euros</b><span>A euro token from a licensed issuer; buyers need no CCD</span></div>
+    <div class="in" style="--d:660"><time>Q2 2027</time><b>Limits on chain</b><span>A contract holds the signed budget</span></div>
   </div>
-  <p class="abs pay in" style="--d:1200"><b>Who pays:</b> shops, a small fee per errand. Agent platforms, for checks beyond a free tier.</p>
-  <aside>Next: <b>mainnet</b>. Every piece we need already runs there.<br>In January, the owner check goes live, <b>free for any agent</b>.<br>Then real shops, real euros, and spending limits in a contract.</aside>
+  <p class="abs fh serif in" style="--d:900">Then, built on the same check:</p>
+  <div class="abs feat">
+    <div class="in" style="--d:1050"><b>Copycat alarm</b><span>A shop hears the minute another agent registers its name.</span></div>
+    <div class="in" style="--d:1200"><b>18+ in zero knowledge</b><span>Your agent proves you’re an adult. The shop never sees your birthday.</span></div>
+    <div class="in" style="--d:1350"><b>A one-line check</b><span>Any agent framework adds it before an x402 payment.</span></div>
+  </div>
+  <p class="abs pay in" style="--d:1500"><b>Who pays:</b> shops, for the copycat alarm and a small fee per errand. Agent platforms, for checks beyond a free tier.</p>
+  <aside>Next: <b>mainnet</b>. In January, the owner check goes live there, <b>free for any agent</b>.<br>Then we build on it:<br>a <b>copycat alarm</b> for shops…<br>an <b>eighteen-plus proof</b> for the wine…<br>and <b>one line</b> any agent adds before it pays.</aside>
 </section>
 
 <section id="close" class="dark" data-t="14" data-title="No agent should pay a shop it can't check">

@@ -51,10 +51,18 @@ The check is the part any agent can use today, so it goes first.
 
 **Done when** a test shows the server key can't move more than the signed budget.
 
+## Then: built on the same check (not built yet, not dated)
+
+These come after the four phases and reuse the owner check. They are plans, not features of the hackathon entry.
+
+- **Copycat alarm, for shops.** When an agent registers with a shop's name, the real owner hears about it the same minute. The piece it builds on already runs: Viale's shop-name index covers every Active agent and lists the planted impostor #1406 next to the real Bottle Shop #1526. Missing: owners subscribing, and the alert itself.
+- **18+ in zero knowledge.** For age-restricted goods like wine, the buyer's agent proves the person is over 18 from their Concordium ID, and the shop never sees a birthday. This is the ID-app route in Phase 4, made a feature of its own.
+- **A one-line check.** A small wrapper for x402 payments, so any agent framework runs the owner check before it pays. Today the check is reachable over /check, MCP and A2A; this packages it for the payment step.
+
 ## Who pays
 
 - **Agent platforms:** the check stays free up to a monthly limit, then a paid tier.
-- **Shops:** a small fee per errand, set with the pilot shops.
+- **Shops:** a small fee per errand, set with the pilot shops, and a subscription for the copycat alarm.
 - **Viale pays** transaction fees through sponsored transactions, so buyers need no CCD.
 
 The running costs are hosting, transaction fees and model calls (Claude, for the errand agent).

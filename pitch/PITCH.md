@@ -99,7 +99,13 @@ The check reads Concordium's own contracts: the Agent Registry, the identity beh
 Every piece already runs on Concordium mainnet: the Agent Registry <10082,0> (it already has agents), Global FinReg business identities, protocol-level tokens, sponsored transactions. January: the check on the mainnet registry, free for any agent. February: real shops running their own agents. March: real euros, which depends on a licensed issuer's euro token. Q2: the spending limits in a contract. The plan is in ROADMAP.md and on /mainnet.
 
 ### "Who pays for this?"
-Agent platforms, for checks beyond a free monthly limit. Shops, a small fee per errand. Viale pays the transaction fees, so buyers never need CCD.
+Agent platforms, for checks beyond a free monthly limit. Shops, a small fee per errand, and later a subscription for the copycat alarm. Viale pays the transaction fees, so buyers never need CCD.
+
+### "Is the copycat alarm built?"
+Not yet; it's a plan, like the other two on that slide. What it builds on is live: the shop-name index already covers every Active agent in the registry and lists #1406 next to the real Bottle Shop. The missing part is owners signing up and the alert itself.
+
+### "How would the 18+ proof work?"
+The buyer's Concordium ID already supports zero-knowledge proofs of age. The agent asks the ID app for an "over 18" proof and passes it to the shop with the order. The shop learns one fact, never the birthday.
 
 ### "Only 30 of 1,800? Doesn't that mean nobody uses business identity?"
 It's testnet: about 1,740 of them are owned through Concordium's testnet identity provider, which is meant for testing, and that's fine. The point is that the badge alone can't tell those apart from a real business. On mainnet the same check runs on the mainnet registry, and a shop that wants agents' money gets a business identity: that's the reason to get one.

@@ -1,6 +1,6 @@
 # Viale: the pitch, line by line
 
-230 spoken words, planned for 1:44 with the pauses. The hard limit is 2:00.
+238 spoken words, planned for 1:46 with the pauses. The hard limit is 2:00.
 
 How to read it:
 - One line is one breath. Finish the line, breathe, then start the next one.
@@ -103,21 +103,25 @@ Claude picks the shop. **Code pays.**
 
 ---
 
-## 7 · Next: mainnet  (leave by 1:30)
+## 7 · Next: mainnet, then more  (leave by 1:32)
 
-> Confident, not salesy. These are plans; say them as plans.
+> Confident, not salesy. These are plans; say them as plans. Three features, one breath each.
 
-Next: **mainnet**. Every piece we need already runs there.
+Next: **mainnet**. In January, the owner check goes live there, **free for any agent**.
 
-In January, the owner check goes live, **free for any agent**.
+Then we build on it:
 
-Then real shops, real euros, and spending limits in a contract.
+a **copycat alarm** for shops…
+
+an **eighteen-plus proof** for the wine…
+
+and **one line** any agent adds before it pays.
 
 **→ click**
 
 ---
 
-## 8 · No agent should pay a shop it can't check  (leave by 1:44)
+## 8 · No agent should pay a shop it can't check  (leave by 1:46)
 
 > Say this whole slide word for word. Slow. Stop after 'Thank you' and smile.
 
@@ -138,7 +142,7 @@ I’m Nerom. That’s Viale. Thank you.
 ## If you're running long
 
 Cut these, in this order. Never cut the first or the last slide.
-1. Slide 7: drop "Every piece we need already runs there."
+1. Slide 7: drop "Then we build on it:"
 2. Slide 5: drop "Know-your-business, before money moves."
 3. Slide 6: drop "logged on chain. You can check it."
 
