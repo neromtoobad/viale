@@ -56,7 +56,8 @@ The check is the part any agent can use today, so it goes first.
 These come after the four phases and reuse the owner check. They are plans, not features of the hackathon entry.
 
 - **Copycat alarm, for shops.** When an agent registers with a shop's name, the real owner hears about it the same minute. The piece it builds on already runs: Viale's shop-name index covers every Active agent and lists the planted impostor #1406 next to the real Bottle Shop #1526. Missing: owners subscribing, and the alert itself.
-- **18+ in zero knowledge.** For age-restricted goods like wine, the buyer's agent proves the person is over 18 from their Concordium ID, and the shop never sees a birthday. This is the ID-app route in Phase 4, made a feature of its own.
+- **18+ through the ID app.** The 18+ proof itself is built: on testnet the agent asks for a zero-knowledge proof from the Concordium Browser Wallet and refuses to pay without it (claim C17). What comes next is the ID-app route (Verify & Access), so people without a browser wallet can prove it too. It is written but needs mainnet, where the ID app runs.
+- **Owner reputation.** A shop's record of paid errands counts for its verified owner, not for one agent. A copycat can't borrow it, and an owner can't shed a bad record by registering a new agent.
 - **A one-line check.** A small wrapper for x402 payments, so any agent framework runs the owner check before it pays. Today the check is reachable over /check, MCP and A2A; this packages it for the payment step.
 
 ## Who pays

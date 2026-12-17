@@ -71,14 +71,13 @@
  },
  {
   "id": "next",
-  "t": 15,
+  "t": 16,
   "title": "Next: mainnet, then more",
-  "note": "Confident, not salesy. These are plans; say them as plans. Three features, one breath each.",
+  "note": "Confident, not salesy. The 18+ line is built, say it as fact. The three after it are plans.",
   "lines": [
    "Next: **mainnet**. In January, the owner check goes live there, **free for any agent**.",
-   "Then we build on it:",
-   "a **copycat alarm** for shops…",
-   "an **eighteen-plus proof** for the wine…",
+   "And the wine? We already check **eighteen-plus**, in zero knowledge.",
+   "Next, a **copycat alarm** for shops…",
    "and **one line** any agent adds before it pays."
   ]
  },

@@ -1,6 +1,6 @@
 # Viale: the pitch, line by line
 
-238 spoken words, planned for 1:46 with the pauses. The hard limit is 2:00.
+238 spoken words, planned for 1:47 with the pauses. The hard limit is 2:00.
 
 How to read it:
 - One line is one breath. Finish the line, breathe, then start the next one.
@@ -103,17 +103,15 @@ Claude picks the shop. **Code pays.**
 
 ---
 
-## 7 · Next: mainnet, then more  (leave by 1:32)
+## 7 · Next: mainnet, then more  (leave by 1:33)
 
-> Confident, not salesy. These are plans; say them as plans. Three features, one breath each.
+> Confident, not salesy. The 18+ line is built, say it as fact. The three after it are plans.
 
 Next: **mainnet**. In January, the owner check goes live there, **free for any agent**.
 
-Then we build on it:
+And the wine? We already check **eighteen-plus**, in zero knowledge.
 
-a **copycat alarm** for shops…
-
-an **eighteen-plus proof** for the wine…
+Next, a **copycat alarm** for shops…
 
 and **one line** any agent adds before it pays.
 
@@ -121,7 +119,7 @@ and **one line** any agent adds before it pays.
 
 ---
 
-## 8 · No agent should pay a shop it can't check  (leave by 1:46)
+## 8 · No agent should pay a shop it can't check  (leave by 1:47)
 
 > Say this whole slide word for word. Slow. Stop after 'Thank you' and smile.
 
@@ -142,9 +140,11 @@ I’m Nerom. That’s Viale. Thank you.
 ## If you're running long
 
 Cut these, in this order. Never cut the first or the last slide.
-1. Slide 7: drop "Then we build on it:"
-2. Slide 5: drop "Know-your-business, before money moves."
-3. Slide 6: drop "logged on chain. You can check it."
+1. Slide 5: drop "Know-your-business, before money moves."
+2. Slide 6: drop "logged on chain. You can check it."
+3. Slide 7: drop "and one line any agent adds before it pays."
+
+Owner reputation is on slide 7 but not in the script: leave it for questions.
 
 ## If you have time left over (only if the clock says under 1:45 at slide 7)
 

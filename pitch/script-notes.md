@@ -1,9 +1,11 @@
 ## If you're running long
 
 Cut these, in this order. Never cut the first or the last slide.
-1. Slide 7: drop "Then we build on it:"
-2. Slide 5: drop "Know-your-business, before money moves."
-3. Slide 6: drop "logged on chain. You can check it."
+1. Slide 5: drop "Know-your-business, before money moves."
+2. Slide 6: drop "logged on chain. You can check it."
+3. Slide 7: drop "and one line any agent adds before it pays."
+
+Owner reputation is on slide 7 but not in the script: leave it for questions.
 
 ## If you have time left over (only if the clock says under 1:45 at slide 7)
 

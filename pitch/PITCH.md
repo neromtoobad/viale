@@ -44,7 +44,7 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 
 **Read from [SCRIPT.md](SCRIPT.md)**: line by line, with pauses, the word to lean on in each line, when to click, what to cut if you run long, and how to practise. The presenter window (press **P**) shows the same lines. Both come from `pitch/script.json`; after editing it, run `python3 pitch/build-script.py`.
 
-Timed at a calm 150 words a minute with every pause and the clip: **1:54** (planned 1:44). You open on a scene ("Your AI agent is buying you a bottle of wine… the cheap one is fake. I know, because I set it up."), then introduce yourself as **Nerom** with Viale's one sentence. The close calls back to the wine.
+Timed at a calm 150 words a minute with every pause and the clip: **1:58** (planned 1:47; about 1:50 at a normal speaking pace). If your practice run goes past 1:55, use the cuts in SCRIPT.md. You open on a scene ("Your AI agent is buying you a bottle of wine… the cheap one is fake. I know, because I set it up."), then introduce yourself as **Nerom** with Viale's one sentence. The close calls back to the wine.
 
 
 If asked about the $3.5 billion: it is the FTC's reported US impostor-scam loss for 2025, all channels, not agent payments. The point is that impersonation is already the biggest scam, and agents will face it without eyes.
@@ -104,8 +104,11 @@ Agent platforms, for checks beyond a free monthly limit. Shops, a small fee per 
 ### "Is the copycat alarm built?"
 Not yet; it's a plan, like the other two on that slide. What it builds on is live: the shop-name index already covers every Active agent in the registry and lists #1406 next to the real Bottle Shop. The missing part is owners signing up and the alert itself.
 
-### "How would the 18+ proof work?"
-The buyer's Concordium ID already supports zero-knowledge proofs of age. The agent asks the ID app for an "over 18" proof and passes it to the shop with the order. The shop learns one fact, never the birthday.
+### "What's owner reputation?"
+A plan. Today every paid errand is logged and sealed on chain. Next, a shop's record of paid errands counts for its verified owner, not for one agent, so a copycat can't borrow it and a bad owner can't reset it by registering a new agent.
+
+### "Does the 18+ proof work today?"
+Yes, on testnet. For a shop that sells 18+ goods, the agent asks its human for a zero-knowledge proof from the Concordium Browser Wallet that they're 18 or older, checks it on chain, and won't pay without it. The proof must come from the same account that signed the spending mandate; on Nov 27 a proof from a different account was refused and nothing was paid. Next is the ID-app route, which needs mainnet.
 
 ### "Only 30 of 1,800? Doesn't that mean nobody uses business identity?"
 It's testnet: about 1,740 of them are owned through Concordium's testnet identity provider, which is meant for testing, and that's fine. The point is that the badge alone can't tell those apart from a real business. On mainnet the same check runs on the mainnet registry, and a shop that wants agents' money gets a business identity: that's the reason to get one.
