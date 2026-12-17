@@ -44,7 +44,7 @@ Judges at the finale: Peter Marirosans (CTO, Concordium), Andy Nelson (Director 
 
 **Read from [SCRIPT.md](SCRIPT.md)**: line by line, with pauses, the word to lean on in each line, when to click, what to cut if you run long, and how to practise. The presenter window (press **P**) shows the same lines. Both come from `pitch/script.json`; after editing it, run `python3 pitch/build-script.py`.
 
-Timed at a calm 140 words a minute with every pause and the clip: **1:51**. You open with "Viale makes sure your AI agent pays the real shop, not a copycat." and introduce yourself as **Nerom**.
+Timed at a calm 150 words a minute with every pause and the clip: **1:54** (planned 1:44). You open on a scene ("Your AI agent is buying you a bottle of wine… the cheap one is fake. I know, because I set it up."), then introduce yourself as **Nerom** with Viale's one sentence. The close calls back to the wine.
 
 
 If asked about the $3.5 billion: it is the FTC's reported US impostor-scam loss for 2025, all channels, not agent payments. The point is that impersonation is already the biggest scam, and agents will face it without eyes.
@@ -100,6 +100,12 @@ Every piece already runs on Concordium mainnet: the Agent Registry <10082,0> (it
 
 ### "Who pays for this?"
 Agent platforms, for checks beyond a free monthly limit. Shops, a small fee per errand. Viale pays the transaction fees, so buyers never need CCD.
+
+### "Only 30 of 1,800? Doesn't that mean nobody uses business identity?"
+It's testnet: about 1,740 of them are owned through Concordium's testnet identity provider, which is meant for testing, and that's fine. The point is that the badge alone can't tell those apart from a real business. On mainnet the same check runs on the mainnet registry, and a shop that wants agents' money gets a business identity: that's the reason to get one.
+
+### "Is the fake shop real?"
+Yes. Agent #1406 is registered in the testnet Agent Registry with a pinned card and a valid badge, owned by a personal identity. We planted it to test the check. Every check passes except the owner's identity, so Viale says walk away.
 
 ## Reply to Giles (SENT Dec 16, 13:07 UTC, reply-all in his thread)
 

@@ -1,9 +1,9 @@
 ## If you're running long
 
-Cut these, in this order. Never cut the last slide.
-1. Slide 7: drop "It’s all already live there."
-2. Slide 3: drop "The dark dots have a verified business behind them." (the dots say it)
-3. Slide 1: drop "Soon, agents do our shopping."
+Cut these, in this order. Never cut the first or the last slide.
+1. Slide 7: drop "Every piece we need already runs there."
+2. Slide 5: drop "Know-your-business, before money moves."
+3. Slide 6: drop "logged on chain. You can check it."
 
 ## If you have time left over (only if the clock says under 1:45 at slide 7)
 
@@ -19,10 +19,15 @@ Add one line at the end of slide 7, before you click:
 
 ## Why it's written this way
 
-- It opens with what Viale does, in one plain sentence, before the problem. Judges should be able to repeat it to each other in the room. ([YC, how to pitch your company](https://www.ycombinator.com/blog/how-to-pitch-your-company/))
-- Short lines, contractions and fragments: it's written for the ear, so it sounds spoken even when it's rehearsed. ([Throughline](https://www.throughlinegroup.com/2011/04/13/5-ways-to-write-for-the-ear-not-for-the-eye/))
-- A pause before the key number makes people look up: "Eighteen hundred." then "Thirty." ([YC, demo day guide](https://www.ycombinator.com/blog/guide-to-demo-day-pitches/))
-- You say one line before the clip and go quiet while it plays, so the judges watch it instead of listening to you. Hans Rosling's trick: tell people what to watch, then let it happen. ([Rosling's method](https://chezvoila.com/blog/rosling2/))
-- Three beats, then a short release: "Same name. Cheaper. Valid badge." ([Poynter, Jobs' rule of three](https://www.poynter.org/?p=311373))
-- The close repeats the proof (30 of 1,800), because by the end the room has forgotten the middle, and it ends on your name and the product's name. ([YC, demo day guide](https://www.ycombinator.com/blog/guide-to-demo-day-pitches/))
-- Only the first line and the last slide are memorised word for word. Memorising everything makes you sound flat. ([Kate Bennis](https://katebennisstudio.substack.com/p/memorizing-vs-knowing-a-talk-when-how-and-what-to-memorize))
+- **It opens on a scene, not a statistic.** "Your AI agent is buying you a bottle of wine" puts the judges in the story in one sentence. Strong finalists use a concrete "you" line instead of "imagine…" (Industrial Next at Disrupt: "some of you in the audience have a phone that passed through our AI").
+- **The twist is the hook: the fake shop is yours.** You really did plant copycat #1406 in the registry, so it's true, a little funny, and it shows you attacked your own product before anyone else could.
+- **Product in the first ten seconds, in one sentence.** The tightest pitch at an Encode finale opened with the name and a single sentence of what it does, then got straight to it (Echo Markets, BOS hackathon finale). YC says the same: judges should be able to repeat it to each other.
+- **You introduce yourself after the hook, not before.** Roughly a third of YC W26 pitches opened "Hi, I'm…, we do…", which one analysis of all 154 called "safe, polite… not memorable" ([analysis](https://burak-buyukdemir.kit.com/posts/yc-winter-2026-demo-day)).
+- **One joke, and it's about the copycat, not about you.** "It got zero euros." Stanford research on Shark Tank pitches found humor helped only when it made the founder look capable; self-deprecating jokes did nothing ([Stanford GSB](https://www.gsb.stanford.edu/exec-ed/difference/its-no-joke-how-right-kind-humor-can-help-your-pitch-land)).
+- **The mechanism has one simple name: "the owner check."** An Encode judge praised a finalist's "I'm still here button" as "a very simple and a very effective design". Simple names get repeated.
+- **Said in the panel's words.** "Know-your-business, before money moves" is how fintech people already describe it.
+- **Proof the judges can check.** "Logged on chain. You can check it." The highest praise from ETHGlobal hosts was "I checked, verified."
+- **A question before the big number, then a beat.** "How many have a verified business behind them?" (pause) "Thirty." The room answers it in their heads first.
+- **You go quiet over the clip.** Tell them what to watch ("Watch the price"), then let it play: Hans Rosling's trick ([Rosling's method](https://chezvoila.com/blog/rosling2/)).
+- **The close calls back to the opening.** "So, back to that wine." Vurb won Disrupt NY with a close that returned to its opening question; Glīd won Battlefield 2025 by repeating one line at the start and the end.
+- **Only the first and last slides are memorised word for word.** For the middle, know the beats. Memorising everything makes you sound flat ([Kate Bennis](https://katebennisstudio.substack.com/p/memorizing-vs-knowing-a-talk-when-how-and-what-to-memorize)).

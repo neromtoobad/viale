@@ -24,7 +24,7 @@ out = [f'# Viale: the pitch, line by line\n',
  '- **Bold** is the word you lean on. Say it a little slower, not louder.',
  '- `…` is a short beat. *(pause)* is a full beat: stop, look at the camera, count one.',
  '- **→ click** means move to the next slide as you finish that line.',
- '- Learn the first line and the whole last slide word for word. For everything in between, know the beats and say them in your own words if a line slips. That keeps it sounding like you talking, not reading.\n',
+ '- Learn the whole first slide and the whole last slide word for word. For everything in between, know the beats and say them in your own words if a line slips. That keeps it sounding like you talking, not reading.\n',
  '---\n']
 cum = 0
 for i, s in enumerate(S, 1):

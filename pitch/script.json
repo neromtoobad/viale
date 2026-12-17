@@ -1,100 +1,96 @@
 [
  {
-  "id": "s1",
-  "t": 15,
-  "title": "$3.5 billion",
-  "note": "Say the first line word for word. Look at the camera, not the slide.",
+  "id": "copy",
+  "t": 14,
+  "title": "Two shops. One name.",
+  "note": "Say this slide word for word, to the camera, like you're telling a friend. Small smile on 'I set it up'.",
   "lines": [
-   "Viale makes sure your AI agent pays **the real shop**, not a copycat.",
+   "Your AI agent is buying you a bottle of wine.",
+   "It finds two shops called **The Bottle Shop**.",
+   "Same name. Valid badge. One’s cheaper.",
    "(pause)",
-   "Last year, Americans reported losing **three and a half billion dollars** to impostors.",
-   "Soon, agents do our shopping.",
-   "And an agent… can’t see a face."
+   "The cheap one… is fake. I know, because **I set it up**."
   ]
  },
  {
   "id": "s2",
-  "t": 10,
-  "title": "I'm Nerom",
-  "note": "Warm, a bit slower. This is the only line about you.",
+  "t": 9,
+  "title": "I'm Nerom. This is Viale.",
+  "note": "Plain and confident. This is the sentence the judges should repeat to each other.",
   "lines": [
-   "I’m Nerom. I build software by **directing AI agents**.",
-   "So when my agent spends my money…",
-   "I want to know **who it’s paying**."
+   "I’m Nerom, and this is **Viale**.",
+   "It makes sure your agent pays **the real shop**, not my fake one."
+  ]
+ },
+ {
+  "id": "s1",
+  "t": 10,
+  "title": "$3.5 billion",
+  "note": "Slow on the number. Short beat before 'Agents can't'.",
+  "lines": [
+   "Last year, Americans reported losing **three and a half billion dollars** to impostors.",
+   "People can see a face… **Agents can’t.**"
   ]
  },
  {
   "id": "census",
   "t": 14,
   "title": "We read every agent",
-  "note": "Let the dots land. Say 'Thirty' and stop for a full beat.",
+  "note": "Ask the question, then stop for a full beat before 'Thirty'.",
   "lines": [
-   "So we read every agent in Concordium’s registry.",
-   "**Eighteen hundred.**",
-   "The dark dots have a verified business behind them.",
+   "So we read every agent in Concordium’s registry. **Eighteen hundred.**",
+   "How many have a verified business behind them?",
    "(pause)",
    "**Thirty.**",
-   "The rest? A valid badge… and nobody behind it."
-  ]
- },
- {
-  "id": "copy",
-  "t": 12,
-  "title": "Two shops. One name.",
-  "note": "Tell it like a small story. Short, flat, three beats at the end.",
-  "lines": [
-   "Say your agent’s buying wine.",
-   "No invoice tells it who to pay, and **anyone can register any name**.",
-   "So we built a copycat.",
-   "Same name. Cheaper. **Valid badge.**"
+   "The rest? Valid badge. Nobody home."
   ]
  },
  {
   "id": "owner",
-  "t": 17,
-  "title": "Viale checks the owner",
-  "note": "Three questions, one breath each. Slow down on 'just a person'.",
+  "t": 15,
+  "title": "The owner check",
+  "note": "Three questions, one breath each. Let 'zero euros' land, it's the one joke.",
   "lines": [
-   "Viale doesn’t check the name. **It checks the owner.**",
-   "Registered? Owned by a verified business? Able to prove its legal name, in **zero knowledge**?",
-   "The copycat’s owner is just… a person.",
-   "So the agent walks away. **Zero spent.**"
+   "So Viale runs **the owner check**. Know-your-business, before money moves.",
+   "Registered? Owned by a verified business? Proves its legal name, in **zero knowledge**?",
+   "My fake shop’s owner? Just a person.",
+   "It got **zero euros**."
   ]
  },
  {
   "id": "errand",
-  "t": 16,
+  "t": 15,
   "title": "A real errand (clip plays)",
-  "note": "Say the first line, then stay quiet while the clip runs. Speak again when €1.80 appears.",
+  "note": "Say the first line, then go quiet while the clip runs. Speak again when €1.80 appears.",
   "lines": [
-   "Now a real errand, on testnet. **Watch the price.**",
+   "Now the real shop, on testnet. **Watch the price.**",
    "(stay quiet while the clip plays, about 5 seconds)",
-   "**One euro eighty.** Exactly what the shop signed.",
-   "Claude found the shop… but **code paid**."
+   "**One euro eighty.** Exactly what the shop signed, logged on chain. **You can check it.**",
+   "Claude picks the shop. **Code pays.**"
   ]
  },
  {
   "id": "next",
-  "t": 14,
+  "t": 13,
   "title": "Next: mainnet",
-  "note": "Confident, not salesy. These are plans, say them as plans.",
+  "note": "Confident, not salesy. These are plans; say them as plans.",
   "lines": [
-   "Next: **mainnet**. It’s all already live there.",
-   "In January, the check runs on the mainnet registry, **free for any agent**.",
+   "Next: **mainnet**. Every piece we need already runs there.",
+   "In January, the owner check goes live, **free for any agent**.",
    "Then real shops, real euros, and spending limits in a contract."
   ]
  },
  {
   "id": "close",
-  "t": 13,
+  "t": 14,
   "title": "No agent should pay a shop it can't check",
   "note": "Say this whole slide word for word. Slow. Stop after 'Thank you' and smile.",
   "lines": [
-   "Thirty… out of eighteen hundred.",
-   "Any agent can run this check **before it pays**.",
+   "So, back to that wine.",
+   "Two Bottle Shops. Viale checks the owners… and your agent pays **the real one**.",
    "Because no agent should pay a shop it can’t check.",
    "(pause)",
-   "I’m Nerom. This is Viale. Thank you."
+   "I’m Nerom. That’s Viale. Thank you."
   ]
  }
 ]
