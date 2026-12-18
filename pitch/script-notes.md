@@ -3,7 +3,9 @@
 Cut these, in this order. Never cut the first or the last slide.
 1. Slide 5: drop "Privacy and accountability, both."
 2. Slide 7: drop ", so the accountability travels with the agent".
-3. Slide 6: drop "and it's on chain."
+3. Slide 1: drop ", for this very experiment".
+
+Never cut "and it's on chain" on slide 6. The finale page says the judges want evidence recorded on Concordium testnet, and that line is it.
 
 Owner reputation is on slide 7 but not in the script: leave it for questions.
 
