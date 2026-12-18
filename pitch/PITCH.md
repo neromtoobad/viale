@@ -110,11 +110,20 @@ A plan. Today every paid errand is logged and sealed on chain. Next, a shop's re
 ### "Does the 18+ proof work today?"
 Yes, on testnet. For a shop that sells 18+ goods, the agent asks its human for a zero-knowledge proof from the Concordium Browser Wallet that they're 18 or older, checks it on chain, and won't pay without it. The proof must come from the same account that signed the spending mandate; on Nov 27 a proof from a different account was refused and nothing was paid. Next is the ID-app route, which needs mainnet.
 
-### "Only 30 of 1,800? Doesn't that mean nobody uses business identity?"
+### "Only 31 of 1,800? Doesn't that mean nobody uses business identity?"
 It's testnet: about 1,740 of them are owned through Concordium's testnet identity provider, which is meant for testing, and that's fine. The point is that the badge alone can't tell those apart from a real business. On mainnet the same check runs on the mainnet registry, and a shop that wants agents' money gets a business identity: that's the reason to get one.
 
 ### "Is the fake shop real?"
 Yes. Agent #1406 is registered in the testnet Agent Registry with a pinned card and a valid badge, owned by a personal identity. We planted it to test the check. Every check passes except the owner's identity, so Viale says walk away.
+
+### "Does this work beyond Concordium, on other chains?"
+The registry is ERC-8004 style and Concordium lists it on 8004scan (their post, Dec 15). Viale checks the owner behind the agent, so any agent that pays a shop can call the check before it pays: /check, MCP or A2A, wherever the agent runs. The payment itself settles on Concordium.
+
+### "What about quantum?"
+That's Concordium's layer, not Viale's: their post-quantum attestation layer is due January 20. Viale is built on Concordium's identity layer, so it benefits when that ships.
+
+### "You quoted Concordium. What's the third question, 'is it authorised'?"
+The shop signs the exact price, and the errand runs on a signed budget (max per payment, time limit). Code pays only that signed price, over x402. On mainnet, the limits move into a contract (Q2 2027 on the roadmap).
 
 ## Reply to Giles (SENT Dec 16, 13:07 UTC, reply-all in his thread)
 

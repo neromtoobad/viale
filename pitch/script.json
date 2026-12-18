@@ -1,14 +1,14 @@
 [
  {
   "id": "copy",
-  "t": 15,
+  "t": 14,
   "title": "Two shops. One name.",
   "note": "Tell it like you're telling a friend. Let a small smile come on 'I made it'.",
   "lines": [
    "Let’s say your AI agent is buying you a bottle of wine.",
    "It finds two shops, both called The Bottle Shop. Same name, valid badge, and one is cheaper.",
    "The thing is, the cheap one is fake.",
-   "And you’d ask me, how do I know? Because **I made it**, for this very experiment."
+   "I know, because **I made it**, for this very experiment."
   ]
  },
  {
@@ -23,36 +23,36 @@
  },
  {
   "id": "s1",
-  "t": 11,
+  "t": 8,
   "title": "$3.5 billion",
-  "note": "Slow down on the number.",
+  "note": "Slow down on the number. The slide says the face line for you.",
   "lines": [
-   "Impostors are already a big problem. Last year they cost Americans **three and a half billion dollars**.",
-   "And people can at least see a face. An agent can’t see any face."
+   "Impostors are already a big problem. Last year they cost Americans **three and a half billion dollars**."
   ]
  },
  {
   "id": "census",
   "t": 14,
   "title": "We read every agent",
-  "note": "Ask the question, take a full beat, then say 'Thirty'.",
+  "note": "Ask the question, take a full beat, then say the number on the screen (31 on Dec 18; if it shows 30 or 32, say that).",
   "lines": [
    "And for that very reason, we went through every agent in Concordium’s registry. About eighteen hundred.",
    "How many have a verified business behind them?",
    "(pause)",
-   "Just **thirty.**",
+   "Just **thirty-one.**",
    "The rest have a valid badge, but nobody behind it."
   ]
  },
  {
   "id": "owner",
-  "t": 20,
+  "t": 24,
   "title": "The owner check",
-  "note": "This is how it works. The 18+ line is live today, so say it as a fact.",
+  "note": "The first line is Concordium's own post (Dec 16). Say it like you're quoting them. The 18+ line is live today, so say it as a fact.",
   "lines": [
-   "So Viale doesn’t just look at the name. It checks **who owns the agent**.",
+   "Concordium asked it this week: before you pay an AI agent, who’s accountable for it?",
+   "Viale asks that for you, before every payment. It checks **who owns the agent**.",
    "Is it registered? Is the owner a verified business? And can it prove its legal name, in zero knowledge?",
-   "And because it’s wine, it also checks that you’re eighteen plus, in zero knowledge. That part’s already built.",
+   "And because it’s wine, it also checks you’re eighteen plus, without showing your ID. That part’s already built. Privacy and accountability, both.",
    "My fake shop is owned by a regular person, so the agent just walks away."
   ]
  },
@@ -70,12 +70,12 @@
  },
  {
   "id": "next",
-  "t": 11,
+  "t": 12,
   "title": "Next: mainnet, then more",
-  "note": "Plans, said simply.",
+  "note": "Plans, said simply. 'Travels with the agent' is Concordium's own phrase from Dec 18.",
   "lines": [
    "So what’s next? Obviously, **mainnet**. In January, the check goes live there, free for any agent.",
-   "And after that, a copycat alarm for shops, and a check any agent can add in one line."
+   "And after that, a copycat alarm for shops, and a check any agent can add in one line, so the accountability travels with the agent."
   ]
  },
  {

@@ -1,6 +1,6 @@
 # Viale: the pitch, line by line
 
-318 spoken words, planned for 1:48 with the pauses. The hard limit is 2:00.
+324 spoken words, planned for 1:49 with the pauses. The hard limit is 2:00.
 
 How to read it:
 - Each line is one breath. Say it, breathe, say the next.
@@ -11,7 +11,7 @@ How to read it:
 
 ---
 
-## 1 · Two shops. One name.  (leave by 0:15)
+## 1 · Two shops. One name.  (leave by 0:14)
 
 > Tell it like you're telling a friend. Let a small smile come on 'I made it'.
 
@@ -21,13 +21,13 @@ It finds two shops, both called The Bottle Shop. Same name, valid badge, and one
 
 The thing is, the cheap one is fake.
 
-And you’d ask me, how do I know? Because **I made it**, for this very experiment.
+I know, because **I made it**, for this very experiment.
 
 **→ click**
 
 ---
 
-## 2 · I'm Nerom. This is Viale.  (leave by 0:23)
+## 2 · I'm Nerom. This is Viale.  (leave by 0:22)
 
 > Say 'Viale' slowly both times. It's a new word for them.
 
@@ -39,21 +39,19 @@ Viale makes sure your agent pays **the real shop**, not the fake one I just crea
 
 ---
 
-## 3 · $3.5 billion  (leave by 0:34)
+## 3 · $3.5 billion  (leave by 0:30)
 
-> Slow down on the number.
+> Slow down on the number. The slide says the face line for you.
 
 Impostors are already a big problem. Last year they cost Americans **three and a half billion dollars**.
-
-And people can at least see a face. An agent can’t see any face.
 
 **→ click**
 
 ---
 
-## 4 · We read every agent  (leave by 0:48)
+## 4 · We read every agent  (leave by 0:44)
 
-> Ask the question, take a full beat, then say 'Thirty'.
+> Ask the question, take a full beat, then say the number on the screen (31 on Dec 18; if it shows 30 or 32, say that).
 
 And for that very reason, we went through every agent in Concordium’s registry. About eighteen hundred.
 
@@ -61,7 +59,7 @@ How many have a verified business behind them?
 
 *(pause)*
 
-Just **thirty.**
+Just **thirty-one.**
 
 The rest have a valid badge, but nobody behind it.
 
@@ -71,13 +69,15 @@ The rest have a valid badge, but nobody behind it.
 
 ## 5 · The owner check  (leave by 1:08)
 
-> This is how it works. The 18+ line is live today, so say it as a fact.
+> The first line is Concordium's own post (Dec 16). Say it like you're quoting them. The 18+ line is live today, so say it as a fact.
 
-So Viale doesn’t just look at the name. It checks **who owns the agent**.
+Concordium asked it this week: before you pay an AI agent, who’s accountable for it?
+
+Viale asks that for you, before every payment. It checks **who owns the agent**.
 
 Is it registered? Is the owner a verified business? And can it prove its legal name, in zero knowledge?
 
-And because it’s wine, it also checks that you’re eighteen plus, in zero knowledge. That part’s already built.
+And because it’s wine, it also checks you’re eighteen plus, without showing your ID. That part’s already built. Privacy and accountability, both.
 
 My fake shop is owned by a regular person, so the agent just walks away.
 
@@ -101,19 +101,19 @@ The AI picks the shop, but code makes the payment.
 
 ---
 
-## 7 · Next: mainnet, then more  (leave by 1:35)
+## 7 · Next: mainnet, then more  (leave by 1:36)
 
-> Plans, said simply.
+> Plans, said simply. 'Travels with the agent' is Concordium's own phrase from Dec 18.
 
 So what’s next? Obviously, **mainnet**. In January, the check goes live there, free for any agent.
 
-And after that, a copycat alarm for shops, and a check any agent can add in one line.
+And after that, a copycat alarm for shops, and a check any agent can add in one line, so the accountability travels with the agent.
 
 **→ click**
 
 ---
 
-## 8 · No agent should pay a shop it can't check  (leave by 1:48)
+## 8 · No agent should pay a shop it can't check  (leave by 1:49)
 
 > Know this slide by heart. Slow down. Stop after 'thank you' and smile.
 
@@ -132,11 +132,9 @@ I’m Nerom, this is Viale. Thank you.
 ## If you're running long
 
 Cut these, in this order. Never cut the first or the last slide.
-1. Slide 1: drop "And you'd ask me, how do I know?" and just say "I know, because I made it."
-2. Slide 3: drop "And people can at least see a face. An agent can't see any face."
+1. Slide 5: drop "Privacy and accountability, both."
+2. Slide 7: drop ", so the accountability travels with the agent".
 3. Slide 6: drop "and it's on chain."
-
-Your second practice run (Dec 17) had these words and finished inside 2:00, so you likely won't need them.
 
 Owner reputation is on slide 7 but not in the script: leave it for questions.
 
