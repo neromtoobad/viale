@@ -1,6 +1,6 @@
 # Viale: the pitch, line by line
 
-324 spoken words, planned for 1:49 with the pauses. The hard limit is 2:00.
+326 spoken words, planned for 1:49 with the pauses. The hard limit is 2:00.
 
 How to read it:
 - Each line is one breath. Say it, breathe, say the next.
@@ -53,7 +53,7 @@ Impostors are already a big problem. Last year they cost Americans **three and a
 
 > Ask the question, take a full beat, then say the number on the screen (31 on Dec 18; if it shows 30 or 32, say that).
 
-And for that very reason, we went through every agent in Concordium’s registry. About eighteen hundred.
+And for that very reason, we went through every agent in Concordium’s registry on testnet. About eighteen hundred.
 
 How many have a verified business behind them?
 
