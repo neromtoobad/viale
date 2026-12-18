@@ -110,7 +110,7 @@ A plan. Today every paid errand is logged and sealed on chain. Next, a shop's re
 ### "Does the 18+ proof work today?"
 Yes, on testnet. For a shop that sells 18+ goods, the agent asks its human for a zero-knowledge proof from the Concordium Browser Wallet that they're 18 or older, checks it on chain, and won't pay without it. The proof must come from the same account that signed the spending mandate; on Nov 27 a proof from a different account was refused and nothing was paid. Next is the ID-app route, which needs mainnet.
 
-### "**"Concordium says 6,000+ agents. You said 1,800?"**
+### "Concordium says 6,000+ agents. You said 1,800?"
 Ours is testnet: 1,822 active there today. The 6,000 is mainnet (6,069 listed when I checked at 16:45 on Dec 18). And yes, every one of those has an identity-verified owner, which is exactly what Viale reads. But a verified person isn't a verified business. Testnet is where we could prove the whole check end to end, and mainnet is the January step.
 
 Only 31 of 1,800? Doesn't that mean nobody uses business identity?"
